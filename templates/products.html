@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Products - Kirana Shop</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .top-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 16px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .green {
+            background: green;
+        }
+
+        .dark {
+            background: #333;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 900px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f8f8;
+        }
+
+        .edit {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 7px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+            margin: 2px;
+        }
+
+        .delete {
+            background: red;
+            color: white;
+            padding: 7px 10px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 2px;
+        }
+
+        .low {
+            color: red;
+            font-weight: bold;
+        }
+
+        .good {
+            color: green;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>
+        📦 Product Management
+    </h1>
+
+
+    <!-- BUTTONS -->
+
+    <div class="top-buttons">
+
+        <a href="/"
+           class="button dark">
+            🏠 Dashboard
+        </a>
+
+        <a href="/add-product"
+           class="button green">
+            ➕ Add Product
+        </a>
+
+        <a href="/billing"
+           class="button">
+            🧾 New Bill
+        </a>
+
+        <a href="/stock"
+           class="button">
+            📦 Stock Management
+        </a>
+
+    </div>
+
+
+    <!-- PRODUCTS TABLE -->
+
+    <div class="section">
+
+        <h2>
+            All Products
+        </h2>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Product Name</th>
+
+                    <th>Category</th>
+
+                    <th>Unit</th>
+
+                    <th>Stock</th>
+
+                    <th>Purchase Price</th>
+
+                    <th>Selling Price</th>
+
+                    <th>Barcode</th>
+
+                    <th>Action</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+
+                    <td>
+                        {{ product.id }}
+                    </td>
+
+
+                    <td>
+                        {{ product.name }}
+                    </td>
+
+
+                    <td>
+                        {{ product.category or '-' }}
+                    </td>
+
+
+                    <td>
+                        {{ product.unit }}
+                    </td>
+
+
+                    <td>
+
+                        {% if product.stock <= 5 %}
+
+                        <span class="low">
+                            {{ product.stock }}
+                        </span>
+
+                        {% else %}
+
+                        <span class="good">
+                            {{ product.stock }}
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+                        ₹{{ "%.2f"|format(product.purchase_price or 0) }}
+                    </td>
+
+
+                    <td>
+                        ₹{{ "%.2f"|format(product.selling_price or 0) }}
+                    </td>
+
+
+                    <td>
+                        {{ product.barcode or '-' }}
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="/edit-product/{{ product.id }}"
+                            class="edit"
+                        >
+                            ✏️ Edit
+                        </a>
+
+
+                        <form
+                            action="/delete-product/{{ product.id }}"
+                            method="POST"
+                            style="display:inline;"
+                            onsubmit="return confirm('क्या आप इस product को delete करना चाहते हैं?');"
+                        >
+
+                            <button
+                                type="submit"
+                                class="delete"
+                            >
+                                🗑️ Delete
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="9">
+
+                        📭 अभी कोई product नहीं है।
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

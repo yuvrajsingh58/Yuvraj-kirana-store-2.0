@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customers - Kirana Shop</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 16px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .green {
+            background: green;
+        }
+
+        .dark {
+            background: #333;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
+        .add-button {
+            padding: 10px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f8f8;
+        }
+
+        .details {
+            background: #007bff;
+            color: white;
+            padding: 7px 10px;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+
+        .balance {
+            color: red;
+            font-weight: bold;
+        }
+
+        .zero {
+            color: green;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+    <h1>
+        👥 Customer Management
+    </h1>
+
+
+    <!-- TOP BUTTONS -->
+
+    <div class="buttons">
+
+        <a href="/"
+           class="button dark">
+            🏠 Dashboard
+        </a>
+
+        <a href="/billing"
+           class="button green">
+            🧾 New Bill
+        </a>
+
+    </div>
+
+
+    <!-- ADD CUSTOMER -->
+
+    <div class="section">
+
+        <h2>
+            ➕ Add Customer
+        </h2>
+
+
+        <form
+            action="/add_customer"
+            method="POST"
+        >
+
+            <div class="form-grid">
+
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Customer Name"
+                    required
+                >
+
+
+                <input
+                    type="text"
+                    name="mobile"
+                    placeholder="Mobile Number"
+                >
+
+
+                <input
+                    type="text"
+                    name="address"
+                    placeholder="Address"
+                >
+
+
+                <button
+                    type="submit"
+                    class="add-button"
+                >
+                    ➕ Add Customer
+                </button>
+
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <!-- CUSTOMER LIST -->
+
+    <div class="section">
+
+        <h2>
+            👥 Customer List
+        </h2>
+
+
+        {% if customers %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Name
+                    </th>
+
+                    <th>
+                        Mobile
+                    </th>
+
+                    <th>
+                        Address
+                    </th>
+
+                    <th>
+                        Udhaar Balance
+                    </th>
+
+                    <th>
+                        Details
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for customer in customers %}
+
+                <tr>
+
+
+                    <td>
+                        {{ customer.id }}
+                    </td>
+
+
+                    <td>
+                        {{ customer.name }}
+                    </td>
+
+
+                    <td>
+                        {{ customer.mobile or '-' }}
+                    </td>
+
+
+                    <td>
+                        {{ customer.address or '-' }}
+                    </td>
+
+
+                    <td>
+
+                        {% if customer.balance and customer.balance > 0 %}
+
+                        <span class="balance">
+
+                            ₹{{ "%.2f"|format(customer.balance) }}
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="zero">
+
+                            ₹0.00
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+
+                        <a
+                            href="/customer/{{ customer.id }}"
+                            class="details"
+                        >
+                            👁️ Details
+                        </a>
+
+                    </td>
+
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+
+        {% else %}
+
+        <div class="empty">
+
+            📭 अभी कोई customer नहीं है।
+
+        </div>
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+</body>
+
+</html>

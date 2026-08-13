@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Product</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .back {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>
+        ✏️ Edit Product
+    </h1>
+
+
+    <form method="POST">
+
+
+        <label>
+            Product Name
+        </label>
+
+        <input
+            type="text"
+            name="name"
+            value="{{ product.name }}"
+            required
+        >
+
+
+        <label>
+            Category
+        </label>
+
+        <input
+            type="text"
+            name="category"
+            value="{{ product.category or '' }}"
+        >
+
+
+        <label>
+            Unit
+        </label>
+
+        <select name="unit">
+
+            <option
+                value="kg"
+                {% if product.unit == "kg" %}selected{% endif %}
+            >
+                Kilogram (kg)
+            </option>
+
+            <option
+                value="gram"
+                {% if product.unit == "gram" %}selected{% endif %}
+            >
+                Gram (g)
+            </option>
+
+            <option
+                value="litre"
+                {% if product.unit == "litre" %}selected{% endif %}
+            >
+                Litre (L)
+            </option>
+
+            <option
+                value="ml"
+                {% if product.unit == "ml" %}selected{% endif %}
+            >
+                Millilitre (ml)
+            </option>
+
+            <option
+                value="piece"
+                {% if product.unit == "piece" %}selected{% endif %}
+            >
+                Piece
+            </option>
+
+            <option
+                value="packet"
+                {% if product.unit == "packet" %}selected{% endif %}
+            >
+                Packet
+            </option>
+
+        </select>
+
+
+        <label>
+            Stock
+        </label>
+
+        <input
+            type="number"
+            name="stock"
+            value="{{ product.stock }}"
+            min="0"
+            step="0.001"
+            required
+        >
+
+
+        <label>
+            Purchase Price (₹)
+        </label>
+
+        <input
+            type="number"
+            name="purchase_price"
+            value="{{ product.purchase_price }}"
+            min="0"
+            step="0.01"
+            required
+        >
+
+
+        <label>
+            Selling Price (₹)
+        </label>
+
+        <input
+            type="number"
+            name="selling_price"
+            value="{{ product.selling_price }}"
+            min="0"
+            step="0.01"
+            required
+        >
+
+
+        <label>
+            Barcode
+        </label>
+
+        <input
+            type="text"
+            name="barcode"
+            value="{{ product.barcode or '' }}"
+        >
+
+
+        <button type="submit">
+            💾 Update Product
+        </button>
+
+    </form>
+
+
+    <a
+        href="/"
+        class="back"
+    >
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+
+</html>

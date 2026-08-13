@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bill - {{ bill.bill_no }}</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #eeeeee;
+            font-family: Arial, sans-serif;
+        }
+
+        .invoice {
+            width: 80mm;
+            max-width: 100%;
+            margin: auto;
+            background: white;
+            padding: 12px;
+            color: #000;
+        }
+
+        .shop-header {
+            text-align: center;
+            border-bottom: 1px dashed #000;
+            padding-bottom: 8px;
+        }
+
+        .shop-name {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .shop-info {
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .bill-info {
+            margin-top: 10px;
+            font-size: 12px;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 4px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 11px;
+        }
+
+        th {
+            border-top: 1px dashed #000;
+            border-bottom: 1px dashed #000;
+            padding: 5px 2px;
+        }
+
+        td {
+            padding: 5px 2px;
+            border-bottom: 1px dotted #999;
+        }
+
+        .left {
+            text-align: left;
+        }
+
+        .right {
+            text-align: right;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .totals {
+            margin-top: 10px;
+            border-top: 1px dashed #000;
+            padding-top: 8px;
+            font-size: 13px;
+        }
+
+        .grand-total {
+            font-size: 18px;
+            font-weight: bold;
+            border-top: 1px solid #000;
+            border-bottom: 1px solid #000;
+            padding: 7px 0;
+            margin-top: 5px;
+        }
+
+        .payment {
+            margin-top: 8px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .thank-you {
+            text-align: center;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px dashed #000;
+            font-size: 12px;
+        }
+
+        .buttons {
+            width: 80mm;
+            max-width: 100%;
+            margin: 15px auto;
+            display: flex;
+            gap: 8px;
+        }
+
+        button,
+        a {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .print-btn {
+            background: #198754;
+            color: white;
+        }
+
+        .new-btn {
+            background: #007bff;
+            color: white;
+        }
+
+        .home-btn {
+            background: #333;
+            color: white;
+        }
+
+        @media print {
+
+            @page {
+                size: 80mm auto;
+                margin: 0;
+            }
+
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+
+            .invoice {
+                width: 80mm;
+                padding: 8px;
+            }
+
+            .buttons {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="invoice">
+
+    <!-- SHOP HEADER -->
+
+    <div class="shop-header">
+
+        <div class="shop-name">
+            KIRANA SHOP
+        </div>
+
+        <div class="shop-info">
+            Grocery & General Store
+        </div>
+
+        <div class="shop-info">
+            Thank You for Shopping
+        </div>
+
+    </div>
+
+
+    <!-- BILL INFORMATION -->
+
+    <div class="bill-info">
+
+        <div class="bill-row">
+            <span>Bill No:</span>
+            <strong>{{ bill.bill_no }}</strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Date:</span>
+            <span>{{ bill.bill_date }}</span>
+        </div>
+
+        {% if bill.customer_name %}
+        <div class="bill-row">
+            <span>Customer:</span>
+            <span>{{ bill.customer_name }}</span>
+        </div>
+        {% endif %}
+
+        {% if bill.customer_mobile %}
+        <div class="bill-row">
+            <span>Mobile:</span>
+            <span>{{ bill.customer_mobile }}</span>
+        </div>
+        {% endif %}
+
+    </div>
+
+
+    <!-- ITEMS -->
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th class="left">Item</th>
+                <th class="center">Qty</th>
+                <th class="right">Rate</th>
+                <th class="right">Amount</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for item in items %}
+
+            <tr>
+
+                <td class="left">
+                    {{ item.product_name }}
+                </td>
+
+                <td class="center">
+                    {{ item.quantity }}
+                </td>
+
+                <td class="right">
+                    ₹{{ "%.2f"|format(item.price) }}
+                </td>
+
+                <td class="right">
+                    ₹{{ "%.2f"|format(item.amount) }}
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+
+    <!-- TOTAL -->
+
+    <div class="totals">
+
+        <div class="bill-row">
+            <span>Subtotal</span>
+            <span>
+                ₹{{ "%.2f"|format(bill.subtotal) }}
+            </span>
+        </div>
+
+
+        {% if bill.discount and bill.discount > 0 %}
+
+        <div class="bill-row">
+            <span>Discount</span>
+            <span>
+                - ₹{{ "%.2f"|format(bill.discount) }}
+            </span>
+        </div>
+
+        {% endif %}
+
+
+        <div class="bill-row grand-total">
+
+            <span>
+                TOTAL
+            </span>
+
+            <span>
+                ₹{{ "%.2f"|format(bill.total) }}
+            </span>
+
+        </div>
+
+
+        <div class="payment">
+
+            Payment:
+            {{ bill.payment_method }}
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+
+    <div class="thank-you">
+
+        <strong>Thank You!</strong>
+
+        <br>
+
+        Visit Again 🙏
+
+    </div>
+
+</div>
+
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+
+    <button
+        class="print-btn"
+        onclick="window.print()"
+    >
+        🖨️ Print Bill
+    </button>
+
+
+    <a
+        href="/billing"
+        class="new-btn"
+    >
+        🧾 New Bill
+    </a>
+
+
+    <a
+        href="/"
+        class="home-btn"
+    >
+        🏠 Home
+    </a>
+
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Add Product</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 20px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        .back {
+            display: block;
+            margin-top: 15px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🛒 Add Product</h1>
+
+    <form method="POST">
+
+        <label>Product Name</label>
+        <input type="text" name="name" placeholder="Example: Aashirvaad Atta" required>
+
+        <label>Category</label>
+        <input type="text" name="category" placeholder="Example: Grocery">
+
+        <label>Unit</label>
+        <select name="unit" required>
+            <option value="kg">Kilogram (kg)</option>
+            <option value="gram">Gram (g)</option>
+            <option value="litre">Litre (L)</option>
+            <option value="ml">Millilitre (ml)</option>
+            <option value="piece">Piece</option>
+            <option value="packet">Packet</option>
+        </select>
+
+        <label>Stock</label>
+        <input
+            type="number"
+            name="stock"
+            step="0.001"
+            min="0"
+            placeholder="Example: 10"
+            required
+        >
+
+        <label>Purchase Price (₹)</label>
+        <input
+            type="number"
+            name="purchase_price"
+            step="0.01"
+            min="0"
+            placeholder="Example: 15.50"
+            required
+        >
+
+        <label>Selling Price (₹)</label>
+        <input
+            type="number"
+            name="selling_price"
+            step="0.01"
+            min="0"
+            placeholder="Example: 20.50"
+            required
+        >
+
+        <label>Barcode</label>
+        <input
+            type="text"
+            name="barcode"
+            placeholder="Optional"
+        >
+
+        <button type="submit">
+            ➕ Add Product
+        </button>
+
+    </form>
+
+    <a class="back" href="/">
+        ← Back to Products
+    </a>
+
+</div>
+
+</body>
+</html>

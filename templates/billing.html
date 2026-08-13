@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fast Billing - Kirana Shop</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            margin: 0;
+        }
+
+        .customer,
+        .products,
+        .summary {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        /* SEARCH */
+
+        .search-box {
+            margin-bottom: 15px;
+        }
+
+        .search-box input {
+            border: 2px solid #007bff;
+            font-size: 17px;
+        }
+
+        .product-row {
+            display: grid;
+            grid-template-columns:
+                2fr 0.8fr 1fr 1fr 1fr auto;
+
+            gap: 10px;
+            align-items: end;
+
+            margin-bottom: 12px;
+            padding: 12px;
+
+            background: #f8f9fa;
+
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .unit-box,
+        .stock-box,
+        .price-box,
+        .amount {
+            padding: 11px;
+
+            background: white;
+
+            border: 1px solid #ddd;
+            border-radius: 6px;
+
+            min-height: 42px;
+        }
+
+        .amount {
+            font-weight: bold;
+            text-align: right;
+        }
+
+        .stock-box {
+            color: #198754;
+            font-weight: bold;
+        }
+
+        .remove {
+            background: #dc3545;
+            color: white;
+
+            border: none;
+
+            padding: 11px 14px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 16px;
+        }
+
+        .remove:hover {
+            background: #b02a37;
+        }
+
+        .add {
+            background: #007bff;
+            color: white;
+
+            border: none;
+
+            padding: 12px 18px;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-size: 15px;
+        }
+
+        .add:hover {
+            background: #0056b3;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+
+            align-items: center;
+
+            margin: 12px 0;
+
+            font-size: 18px;
+        }
+
+        .discount-box {
+            width: 180px;
+        }
+
+        .grand-total {
+            font-size: 30px;
+            font-weight: bold;
+
+            border-top: 2px solid #333;
+
+            padding-top: 15px;
+
+            margin-top: 15px;
+        }
+
+        .payment-box {
+            margin-top: 20px;
+        }
+
+        .submit {
+            width: 100%;
+
+            background: green;
+            color: white;
+
+            border: none;
+
+            padding: 16px;
+
+            border-radius: 7px;
+
+            font-size: 19px;
+
+            cursor: pointer;
+
+            margin-top: 20px;
+        }
+
+        .submit:hover {
+            background: #087f23;
+        }
+
+        .back {
+            display: inline-block;
+
+            margin-top: 5px;
+
+            text-decoration: none;
+
+            color: #007bff;
+        }
+
+        .empty-message {
+            text-align: center;
+
+            padding: 20px;
+
+            color: #777;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+
+            .product-row {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .row {
+                grid-template-columns: 1fr;
+            }
+
+            .product-row {
+                grid-template-columns: 1fr;
+            }
+
+            .discount-box {
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            🧾 Fast Billing
+        </h1>
+
+    </div>
+
+
+    <form
+        method="POST"
+        action="/create_bill"
+        id="billForm"
+    >
+
+
+        <!-- CUSTOMER -->
+
+        <div class="customer">
+
+            <h2>
+                👤 Customer Details
+            </h2>
+
+
+            <div class="row">
+
+
+                <div>
+
+                    <label>
+                        Customer Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="customer_name"
+                        placeholder="Customer name"
+                    >
+
+                </div>
+
+
+                <div>
+
+                    <label>
+                        Mobile Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="customer_mobile"
+                        placeholder="Mobile number"
+                    >
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+
+        <div class="products">
+
+            <h2>
+                📦 Products
+            </h2>
+
+
+            <!-- SEARCH -->
+
+            <div class="search-box">
+
+                <label>
+                    🔍 Search Product
+                </label>
+
+                <input
+                    type="text"
+                    id="productSearch"
+                    placeholder="Product name se search karein..."
+                    oninput="searchProducts()"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <div id="productContainer">
+
+
+                <!-- FIRST ROW -->
+
+                <div class="product-row">
+
+
+                    <!-- PRODUCT -->
+
+                    <div>
+
+                        <label>
+                            Product
+                        </label>
+
+                        <select
+                            name="product_id"
+                            class="product-select"
+                            onchange="updateRow(this)"
+                            required
+                        >
+
+                            <option value="">
+                                Select Product
+                            </option>
+
+
+                            {% for product in products %}
+
+                            <option
+                                value="{{ product['id'] }}"
+                                data-name="{{ product['name']|lower }}"
+                                data-price="{{ product['selling_price'] }}"
+                                data-unit="{{ product['unit'] or 'piece' }}"
+                                data-stock="{{ product['stock'] }}"
+                            >
+
+                                {{ product['name'] }}
+
+                                - ₹{{ "%.2f"|format(product['selling_price']) }}
+
+                                / {{ product['unit'] or 'piece' }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- UNIT -->
+
+                    <div>
+
+                        <label>
+                            Unit
+                        </label>
+
+                        <div class="unit-box unit">
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <!-- STOCK -->
+
+                    <div>
+
+                        <label>
+                            Stock
+                        </label>
+
+                        <div class="stock-box stock">
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <!-- QUANTITY -->
+
+                    <div>
+
+                        <label>
+                            Quantity
+                        </label>
+
+                        <input
+                            type="number"
+                            name="quantity"
+                            class="quantity"
+                            value="1"
+                            min="0.001"
+                            step="0.001"
+                            oninput="updateRow(this)"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- AMOUNT -->
+
+                    <div>
+
+                        <label>
+                            Amount
+                        </label>
+
+                        <div class="amount">
+
+                            ₹<span class="row-total">
+                                0.00
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- REMOVE -->
+
+                    <button
+                        type="button"
+                        class="remove"
+                        onclick="removeRow(this)"
+                    >
+                        ✕
+                    </button>
+
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                type="button"
+                class="add"
+                onclick="addProductRow()"
+            >
+                ➕ Add Another Product
+            </button>
+
+
+        </div>
+
+
+        <!-- SUMMARY -->
+
+        <div class="summary">
+
+
+            <!-- SUBTOTAL -->
+
+            <div class="summary-row">
+
+                <span>
+                    Subtotal
+                </span>
+
+                <strong>
+                    ₹<span id="subtotal">0.00</span>
+                </strong>
+
+            </div>
+
+
+            <!-- DISCOUNT -->
+
+            <div class="summary-row">
+
+                <div>
+
+                    <label>
+                        Discount (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="discount"
+                        id="discount"
+                        class="discount-box"
+                        value="0"
+                        min="0"
+                        step="0.01"
+                        oninput="calculateTotal()"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <!-- TOTAL -->
+
+            <div class="summary-row grand-total">
+
+                <span>
+                    TOTAL
+                </span>
+
+                <span>
+                    ₹<span id="grandTotal">
+                        0.00
+                    </span>
+                </span>
+
+            </div>
+
+
+            <!-- PAYMENT -->
+
+            <div class="payment-box">
+
+                <label>
+                    💳 Payment Mode
+                </label>
+
+                <select
+                    name="payment_mode"
+                    required
+                >
+
+                    <option value="Cash">
+                        💵 Cash
+                    </option>
+
+                    <option value="UPI">
+                        📱 UPI
+                    </option>
+
+                    <option value="Credit">
+                        📒 Credit / Udhaar
+                    </option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CREATE BILL -->
+
+            <button
+                type="submit"
+                class="submit"
+            >
+
+                🧾 Create Bill
+
+            </button>
+
+
+        </div>
+
+
+    </form>
+
+
+    <a
+        href="/"
+        class="back"
+    >
+        ← Back to Dashboard
+    </a>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =====================================================
+   UPDATE PRODUCT ROW
+===================================================== */
+
+function updateRow(element) {
+
+
+    const row =
+        element.closest(".product-row");
+
+
+    const select =
+        row.querySelector(".product-select");
+
+
+    const quantity =
+        row.querySelector(".quantity");
+
+
+    const unit =
+        row.querySelector(".unit");
+
+
+    const stock =
+        row.querySelector(".stock");
+
+
+    const total =
+        row.querySelector(".row-total");
+
+
+    const option =
+        select.options[select.selectedIndex];
+
+
+    if (!option || !option.value) {
+
+        unit.textContent = "-";
+
+        stock.textContent = "-";
+
+        total.textContent = "0.00";
+
+        calculateTotal();
+
+        return;
+
+    }
+
+
+    const price =
+        parseFloat(
+            option.dataset.price
+        ) || 0;
+
+
+    const productUnit =
+        option.dataset.unit || "piece";
+
+
+    const availableStock =
+        parseFloat(
+            option.dataset.stock
+        ) || 0;
+
+
+    unit.textContent =
+        productUnit;
+
+
+    stock.textContent =
+        availableStock;
+
+
+    let qty =
+        parseFloat(
+            quantity.value
+        ) || 0;
+
+
+    /* STOCK CHECK */
+
+    if (qty > availableStock) {
+
+        alert(
+            "Available stock: " +
+            availableStock
+        );
+
+        quantity.value =
+            availableStock;
+
+        qty =
+            availableStock;
+
+    }
+
+
+    const amount =
+        price * qty;
+
+
+    total.textContent =
+        amount.toFixed(2);
+
+
+    calculateTotal();
+
+}
+
+
+
+/* =====================================================
+   CALCULATE TOTAL
+===================================================== */
+
+function calculateTotal() {
+
+
+    let subtotal = 0;
+
+
+    document
+        .querySelectorAll(".row-total")
+        .forEach(function(element) {
+
+            subtotal +=
+                parseFloat(
+                    element.textContent
+                ) || 0;
+
+        });
+
+
+    const discount =
+        parseFloat(
+            document.getElementById(
+                "discount"
+            ).value
+        ) || 0;
+
+
+    let total =
+        subtotal - discount;
+
+
+    if (total < 0) {
+
+        total = 0;
+
+    }
+
+
+    document.getElementById(
+        "subtotal"
+    ).textContent =
+        subtotal.toFixed(2);
+
+
+    document.getElementById(
+        "grandTotal"
+    ).textContent =
+        total.toFixed(2);
+
+}
+
+
+
+/* =====================================================
+   ADD PRODUCT ROW
+===================================================== */
+
+function addProductRow() {
+
+
+    const container =
+        document.getElementById(
+            "productContainer"
+        );
+
+
+    const firstRow =
+        document.querySelector(
+            ".product-row"
+        );
+
+
+    const newRow =
+        firstRow.cloneNode(true);
+
+
+    newRow
+        .querySelector(".product-select")
+        .value = "";
+
+
+    newRow
+        .querySelector(".quantity")
+        .value = "1";
+
+
+    newRow
+        .querySelector(".unit")
+        .textContent = "-";
+
+
+    newRow
+        .querySelector(".stock")
+        .textContent = "-";
+
+
+    newRow
+        .querySelector(".row-total")
+        .textContent = "0.00";
+
+
+    container.appendChild(
+        newRow
+    );
+
+
+    calculateTotal();
+
+}
+
+
+
+/* =====================================================
+   REMOVE PRODUCT
+===================================================== */
+
+function removeRow(button) {
+
+
+    const rows =
+        document.querySelectorAll(
+            ".product-row"
+        );
+
+
+    if (rows.length === 1) {
+
+        alert(
+            "At least one product is required."
+        );
+
+        return;
+
+    }
+
+
+    button
+        .closest(".product-row")
+        .remove();
+
+
+    calculateTotal();
+
+}
+
+
+
+/* =====================================================
+   PRODUCT SEARCH
+===================================================== */
+
+function searchProducts() {
+
+
+    const search =
+        document.getElementById(
+            "productSearch"
+        ).value
+        .toLowerCase()
+        .trim();
+
+
+    const selects =
+        document.querySelectorAll(
+            ".product-select"
+        );
+
+
+    selects.forEach(function(select) {
+
+
+        const options =
+            select.querySelectorAll(
+                "option"
+            );
+
+
+        options.forEach(function(option) {
+
+
+            if (!option.value) {
+
+                option.hidden = false;
+
+                return;
+
+            }
+
+
+            const name =
+                option.dataset.name || "";
+
+
+            if (
+                search === "" ||
+                name.includes(search)
+            ) {
+
+                option.hidden = false;
+
+            } else {
+
+                option.hidden = true;
+
+            }
+
+        });
+
+
+    });
+
+}
+
+
+
+/* =====================================================
+   FORM VALIDATION
+===================================================== */
+
+document
+    .getElementById("billForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+
+            const rows =
+                document.querySelectorAll(
+                    ".product-row"
+                );
+
+
+            let validProduct =
+                false;
+
+
+            for (
+                let i = 0;
+                i < rows.length;
+                i++
+            ) {
+
+
+                const select =
+                    rows[i].querySelector(
+                        ".product-select"
+                    );
+
+
+                const quantity =
+                    rows[i].querySelector(
+                        ".quantity"
+                    );
+
+
+                if (select.value) {
+
+                    validProduct = true;
+
+
+                    const option =
+                        select.options[
+                            select.selectedIndex
+                        ];
+
+
+                    const stock =
+                        parseFloat(
+                            option.dataset.stock
+                        ) || 0;
+
+
+                    const qty =
+                        parseFloat(
+                            quantity.value
+                        ) || 0;
+
+
+                    if (qty <= 0) {
+
+                        event.preventDefault();
+
+                        alert(
+                            "Quantity must be greater than 0."
+                        );
+
+                        return;
+
+                    }
+
+
+                    if (qty > stock) {
+
+                        event.preventDefault();
+
+                        alert(
+                            "Stock available for " +
+                            option.text +
+                            " is only " +
+                            stock
+                        );
+
+                        return;
+
+                    }
+
+                }
+
+            }
+
+
+            if (!validProduct) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please select at least one product."
+                );
+
+                return;
+
+            }
+
+
+            /* DISABLE BUTTON AFTER SUBMIT */
+
+            const button =
+                document.querySelector(
+                    ".submit"
+                );
+
+
+            button.disabled = true;
+
+            button.innerHTML =
+                "⏳ Creating Bill...";
+
+        }
+    );
+
+
+
+/* =====================================================
+   INITIAL CALCULATION
+===================================================== */
+
+calculateTotal();
+
+
+</script>
+
+
+</body>
+
+</html>

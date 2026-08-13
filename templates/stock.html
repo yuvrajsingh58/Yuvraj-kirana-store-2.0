@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Stock Management - Kirana Shop</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 11px 16px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .green {
+            background: green;
+        }
+
+        .dark {
+            background: #333;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f8f8f8;
+        }
+
+        input {
+            width: 100px;
+            padding: 7px;
+            box-sizing: border-box;
+        }
+
+        .add-stock {
+            background: green;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .low {
+            color: red;
+            font-weight: bold;
+        }
+
+        .good {
+            color: green;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 20px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>
+        📦 Stock Management
+    </h1>
+
+
+    <!-- BUTTONS -->
+
+    <div class="buttons">
+
+        <a href="/"
+           class="button dark">
+            🏠 Dashboard
+        </a>
+
+        <a href="/products"
+           class="button">
+            📦 Products
+        </a>
+
+        <a href="/add-product"
+           class="button green">
+            ➕ Add Product
+        </a>
+
+        <a href="/billing"
+           class="button">
+            🧾 New Bill
+        </a>
+
+    </div>
+
+
+    <!-- STOCK TABLE -->
+
+    <div class="section">
+
+        <h2>
+            📊 Current Stock
+        </h2>
+
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Product</th>
+
+                    <th>Category</th>
+
+                    <th>Unit</th>
+
+                    <th>Current Stock</th>
+
+                    <th>Purchase Price</th>
+
+                    <th>Add Stock</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for product in products %}
+
+                <tr>
+
+                    <td>
+                        {{ product.id }}
+                    </td>
+
+
+                    <td>
+                        {{ product.name }}
+                    </td>
+
+
+                    <td>
+                        {{ product.category or '-' }}
+                    </td>
+
+
+                    <td>
+                        {{ product.unit }}
+                    </td>
+
+
+                    <td>
+
+                        {% if product.stock <= 5 %}
+
+                        <span class="low">
+                            ⚠️ {{ product.stock }}
+                        </span>
+
+                        {% else %}
+
+                        <span class="good">
+                            {{ product.stock }}
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <td>
+                        ₹{{ "%.2f"|format(product.purchase_price or 0) }}
+                    </td>
+
+
+                    <td>
+
+                        <form
+                            action="/add_stock"
+                            method="POST"
+                        >
+
+                            <input
+                                type="hidden"
+                                name="product_id"
+                                value="{{ product.id }}"
+                            >
+
+
+                            <input
+                                type="number"
+                                name="quantity"
+                                placeholder="Qty"
+                                min="0.001"
+                                step="0.001"
+                                required
+                            >
+
+
+                            <input
+                                type="number"
+                                name="purchase_price"
+                                placeholder="Price"
+                                min="0"
+                                step="0.01"
+                                value="{{ product.purchase_price or 0 }}"
+                                required
+                            >
+
+
+                            <button
+                                type="submit"
+                                class="add-stock"
+                            >
+                                ➕ Add
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="7"
+                        class="empty">
+
+                        📭 अभी कोई product उपलब्ध नहीं है।
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- INFORMATION -->
+
+    <div class="section">
+
+        <h2>
+            ℹ️ Stock Information
+        </h2>
+
+        <p>
+            ⚠️ जिस product का stock <strong>5 या उससे कम</strong>
+            है, उसे Low Stock माना जाएगा।
+        </p>
+
+        <p>
+            ➕ Stock बढ़ाने के लिए Quantity और Purchase Price
+            भरकर <strong>Add</strong> button दबाएँ।
+        </p>
+
+        <p>
+            💰 Purchase Price बदलने पर product का नया
+            purchase price save हो जाएगा।
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

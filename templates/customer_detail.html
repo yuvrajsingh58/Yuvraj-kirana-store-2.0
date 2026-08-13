@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Details</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .top-buttons {
+            margin-bottom: 20px;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 10px 16px;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .amount {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .danger {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        .payment-box {
+            max-width: 400px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-top: 8px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            background: green;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 15px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <h1>
+        👤 Customer Details
+    </h1>
+
+
+    <div class="top-buttons">
+
+        <a
+            href="{{ url_for('customers') }}"
+            class="button"
+        >
+            ← Back to Customers
+        </a>
+
+    </div>
+
+
+    <!-- CUSTOMER INFORMATION -->
+
+    <div class="section">
+
+        <h2>
+            👤 Customer Information
+        </h2>
+
+        <p>
+            <strong>Name:</strong>
+            {{ customer.name }}
+        </p>
+
+        <p>
+            <strong>Mobile:</strong>
+            {{ customer.mobile or 'Not Available' }}
+        </p>
+
+        <p>
+            <strong>Address:</strong>
+            {{ customer.address or 'Not Available' }}
+        </p>
+
+    </div>
+
+
+    <!-- BALANCE -->
+
+    <div class="cards">
+
+
+        <div class="card">
+
+            <h3>
+                💰 Total Udhaar
+            </h3>
+
+            <div class="amount">
+                ₹{{ "%.2f"|format(
+                    (credit_bills | sum(attribute='total'))
+                ) }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                💵 Total Paid
+            </h3>
+
+            <div class="amount success">
+                ₹{{ "%.2f"|format(
+                    (payments | sum(attribute='amount'))
+                ) }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                🔴 Current Balance
+            </h3>
+
+            <div class="amount danger">
+                ₹{{ "%.2f"|format(balance) }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- PAYMENT -->
+
+    <div class="section">
+
+
+        <h2>
+            💵 Receive Payment
+        </h2>
+
+
+        <div class="payment-box">
+
+
+            <form
+                method="POST"
+                action="{{ url_for(
+                    'payment',
+                    customer_id=customer.id
+                ) }}"
+            >
+
+                <label>
+                    Payment Amount (₹)
+                </label>
+
+
+                <input
+                    type="number"
+                    name="amount"
+                    step="0.01"
+                    min="0.01"
+                    placeholder="Enter amount"
+                    required
+                >
+
+
+                <button type="submit">
+                    💵 Receive Payment
+                </button>
+
+            </form>
+
+
+        </div>
+
+
+    </div>
+
+
+    <!-- UDHAAR BILLS -->
+
+    <div class="section">
+
+
+        <h2>
+            🧾 Udhaar Bill History
+        </h2>
+
+
+        {% if credit_bills %}
+
+
+        <table>
+
+
+            <tr>
+
+                <th>
+                    Bill No.
+                </th>
+
+                <th>
+                    Date
+                </th>
+
+                <th>
+                    Subtotal
+                </th>
+
+                <th>
+                    Discount
+                </th>
+
+                <th>
+                    Total
+                </th>
+
+                <th>
+                    Action
+                </th>
+
+            </tr>
+
+
+            {% for bill in credit_bills %}
+
+
+            <tr>
+
+                <td>
+                    {{ bill.bill_number }}
+                </td>
+
+                <td>
+                    {{ bill.bill_date }}
+                </td>
+
+                <td>
+                    ₹{{ "%.2f"|format(
+                        bill.subtotal or 0
+                    ) }}
+                </td>
+
+                <td>
+                    ₹{{ "%.2f"|format(
+                        bill.discount or 0
+                    ) }}
+                </td>
+
+                <td>
+                    <strong>
+                        ₹{{ "%.2f"|format(
+                            bill.total or 0
+                        ) }}
+                    </strong>
+                </td>
+
+                <td>
+
+                    <a
+                        href="{{ url_for(
+                            'view_bill',
+                            id=bill.id
+                        ) }}"
+                        class="button"
+                    >
+                        👁️ View
+                    </a>
+
+                </td>
+
+            </tr>
+
+
+            {% endfor %}
+
+
+        </table>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+            ✅ No Udhaar bills found.
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+    <!-- PAYMENT HISTORY -->
+
+    <div class="section">
+
+
+        <h2>
+            💳 Payment History
+        </h2>
+
+
+        {% if payments %}
+
+
+        <table>
+
+
+            <tr>
+
+                <th>
+                    Payment ID
+                </th>
+
+                <th>
+                    Date
+                </th>
+
+                <th>
+                    Amount
+                </th>
+
+            </tr>
+
+
+            {% for payment in payments %}
+
+
+            <tr>
+
+                <td>
+                    {{ payment.id }}
+                </td>
+
+                <td>
+                    {{ payment.payment_date }}
+                </td>
+
+                <td class="success">
+
+                    <strong>
+                        ₹{{ "%.2f"|format(
+                            payment.amount or 0
+                        ) }}
+                    </strong>
+
+                </td>
+
+            </tr>
+
+
+            {% endfor %}
+
+
+        </table>
+
+
+        {% else %}
+
+
+        <div class="empty">
+
+            No payments received yet.
+
+        </div>
+
+
+        {% endif %}
+
+
+    </div>
+
+
+</div>
+
+
+</body>
+
+</html>

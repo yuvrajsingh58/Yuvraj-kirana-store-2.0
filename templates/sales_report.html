@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sales Report</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .filter {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter form {
+            display: flex;
+            gap: 10px;
+            align-items: end;
+            flex-wrap: wrap;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        input {
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        button {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            background: #007bff;
+            color: white;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(200px, 1fr));
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .number {
+            font-size: 28px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .cash {
+            border-top: 5px solid green;
+        }
+
+        .upi {
+            border-top: 5px solid #007bff;
+        }
+
+        .credit {
+            border-top: 5px solid #dc3545;
+        }
+
+        .sales {
+            border-top: 5px solid #ff9800;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            padding: 11px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        .total {
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .print {
+            background: #198754;
+            margin-bottom: 15px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            text-decoration: none;
+            color: #007bff;
+        }
+
+        @media print {
+
+            .filter,
+            .print,
+            .back {
+                display: none;
+            }
+
+            body {
+                background: white;
+            }
+
+            .card,
+            .section,
+            .header {
+                border: 1px solid #ddd;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            📊 Sales Report
+        </h1>
+
+        <p>
+            Date:
+            <strong>
+                {{ selected_date }}
+            </strong>
+        </p>
+
+    </div>
+
+
+    <!-- DATE FILTER -->
+
+    <div class="filter">
+
+        <form method="GET"
+              action="/sales-report">
+
+            <div>
+
+                <label>
+                    Select Date
+                </label>
+
+                <input
+                    type="date"
+                    name="date"
+                    value="{{ selected_date }}"
+                    required
+                >
+
+            </div>
+
+
+            <button type="submit">
+                🔍 View Report
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="cards">
+
+
+        <div class="card sales">
+
+            <h3>
+                💰 Total Sales
+            </h3>
+
+            <div class="number">
+                ₹{{ "%.2f"|format(total_sales) }}
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>
+                🧾 Total Bills
+            </h3>
+
+            <div class="number">
+                {{ total_bills }}
+            </div>
+
+        </div>
+
+
+        <div class="card cash">
+
+            <h3>
+                💵 Cash Sales
+            </h3>
+
+            <div class="number">
+                ₹{{ "%.2f"|format(cash_sales) }}
+            </div>
+
+        </div>
+
+
+        <div class="card upi">
+
+            <h3>
+                📱 UPI Sales
+            </h3>
+
+            <div class="number">
+                ₹{{ "%.2f"|format(upi_sales) }}
+            </div>
+
+        </div>
+
+
+        <div class="card credit">
+
+            <h3>
+                📒 Credit / Udhaar
+            </h3>
+
+            <div class="number">
+                ₹{{ "%.2f"|format(credit_sales) }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- BILL LIST -->
+
+    <div class="section">
+
+        <button
+            class="print"
+            onclick="window.print()"
+        >
+            🖨️ Print Report
+        </button>
+
+
+        <h2>
+            📋 Bills
+        </h2>
+
+
+        {% if bills %}
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>
+                        Bill No
+                    </th>
+
+                    <th>
+                        Customer
+                    </th>
+
+                    <th>
+                        Date & Time
+                    </th>
+
+                    <th>
+                        Payment
+                    </th>
+
+                    <th>
+                        Subtotal
+                    </th>
+
+                    <th>
+                        Discount
+                    </th>
+
+                    <th>
+                        Total
+                    </th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for bill in bills %}
+
+                <tr>
+
+                    <td>
+                        {{ bill.bill_number or bill.bill_no }}
+                    </td>
+
+                    <td>
+                        {{ bill.customer_name or "Walk-in Customer" }}
+                    </td>
+
+                    <td>
+                        {{ bill.bill_date }}
+                    </td>
+
+                    <td>
+                        {{ bill.payment_method or bill.payment_mode }}
+                    </td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(bill.subtotal or 0) }}
+                    </td>
+
+                    <td>
+                        ₹{{ "%.2f"|format(bill.discount or 0) }}
+                    </td>
+
+                    <td class="total">
+                        ₹{{ "%.2f"|format(bill.total or 0) }}
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+
+        {% else %}
+
+        <p>
+            📭 इस date के लिए कोई bill नहीं मिला।
+        </p>
+
+        {% endif %}
+
+
+    </div>
+
+
+    <a
+        href="/"
+        class="back"
+    >
+        ← Back to Dashboard
+    </a>
+
+
+</div>
+
+
+</body>
+
+</html>

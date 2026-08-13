@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Bill History</title>
+
+    <style>
+
+        body {
+            font-family: Arial;
+            background: #f2f2f2;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <h1>🧾 Bill History</h1>
+
+
+    <a href="/">
+        ← Home
+    </a>
+
+
+    <table>
+
+        <tr>
+
+            <th>Bill No.</th>
+
+            <th>Date</th>
+
+            <th>Subtotal</th>
+
+            <th>Discount</th>
+
+            <th>Total</th>
+
+            <th>Payment</th>
+
+        </tr>
+
+
+        {% for bill in bills %}
+
+        <tr>
+
+            <td>
+                {{ bill.bill_number }}
+            </td>
+
+            <td>
+                {{ bill.bill_date }}
+            </td>
+
+            <td>
+                ₹{{ "%.2f"|format(bill.subtotal) }}
+            </td>
+
+            <td>
+                ₹{{ "%.2f"|format(bill.discount) }}
+            </td>
+
+            <td>
+                ₹{{ "%.2f"|format(bill.total) }}
+            </td>
+
+            <td>
+                {{ bill.payment_method }}
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="6">
+                No bills found.
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+</body>
+
+</html>
