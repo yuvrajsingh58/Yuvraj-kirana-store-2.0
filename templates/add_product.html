@@ -2,132 +2,1057 @@
 <html lang="en">
 
 <head>
+
     <meta charset="UTF-8">
-    <title>Add Product</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Product - Kirana Billing</title>
 
     <style>
-        body {
-            font-family: Arial;
-            background: #f2f2f2;
-            padding: 30px;
-        }
 
-        .container {
-            max-width: 500px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
-        }
-
-        h1 {
-            text-align: center;
-        }
-
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
+        * {
             box-sizing: border-box;
         }
 
-        button {
-            width: 100%;
-            padding: 12px;
-            margin-top: 20px;
-            background: green;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            font-size: 16px;
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+            color: #212529;
         }
 
-        .back {
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        /* HEADER */
+
+        .header {
+            background: linear-gradient(
+                135deg,
+                #0d6efd,
+                #084298
+            );
+
+            color: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+
+            box-shadow:
+                0 5px 15px rgba(0,0,0,0.12);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .header p {
+            margin: 8px 0 0;
+            opacity: 0.9;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+
+            box-shadow:
+                0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        /* FORM GRID */
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .full {
+            grid-column: 1 / -1;
+        }
+
+        /* FORM */
+
+        label {
             display: block;
-            margin-top: 15px;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 12px;
+
+            border: 1px solid #ced4da;
+            border-radius: 8px;
+
+            font-size: 16px;
+            outline: none;
+
+            transition: 0.2s;
+        }
+
+        input:focus,
+        select:focus {
+            border-color: #0d6efd;
+
+            box-shadow:
+                0 0 0 3px rgba(
+                    13,
+                    110,
+                    253,
+                    0.12
+                );
+        }
+
+        .help {
+            display: block;
+            margin-top: 5px;
+
+            color: #6c757d;
+            font-size: 13px;
+        }
+
+        /* PRICE SECTION */
+
+        .price-section {
+            margin-top: 25px;
+            padding-top: 20px;
+
+            border-top: 1px solid #ddd;
+        }
+
+        .section-title {
+            margin-top: 0;
+            margin-bottom: 18px;
+
+            font-size: 20px;
+        }
+
+        /* STOCK */
+
+        .stock-section {
+            margin-top: 25px;
+            padding-top: 20px;
+
+            border-top: 1px solid #ddd;
+        }
+
+        /* BUTTONS */
+
+        .buttons {
+            display: flex;
+            gap: 12px;
+
+            margin-top: 25px;
+        }
+
+        button,
+        .back-btn {
+            border: none;
+
+            padding: 14px 20px;
+
+            border-radius: 8px;
+
+            font-size: 16px;
+            font-weight: bold;
+
+            cursor: pointer;
+
+            text-decoration: none;
             text-align: center;
         }
+
+        .save-btn {
+            flex: 1;
+
+            background: #198754;
+            color: white;
+        }
+
+        .save-btn:hover {
+            background: #146c43;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+        }
+
+        .back-btn:hover {
+            background: #565e64;
+        }
+
+        /* FLASH */
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            padding: 13px 16px;
+
+            border-radius: 8px;
+
+            margin-bottom: 8px;
+
+            font-weight: bold;
+        }
+
+        .success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .error {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        /* PREVIEW */
+
+        .preview {
+            margin-top: 25px;
+
+            background: #f8f9fa;
+
+            border: 1px solid #dee2e6;
+
+            border-radius: 10px;
+
+            padding: 18px;
+        }
+
+        .preview h3 {
+            margin-top: 0;
+        }
+
+        .preview-row {
+            display: flex;
+            justify-content: space-between;
+
+            padding: 7px 0;
+
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .preview-row:last-child {
+            border-bottom: none;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 700px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .full {
+                grid-column: auto;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .back-btn {
+                width: 100%;
+            }
+        }
+
     </style>
+
 </head>
+
 
 <body>
 
 <div class="container">
 
-    <h1>🛒 Add Product</h1>
 
-    <form method="POST">
+    <!-- HEADER -->
 
-        <label>Product Name</label>
-        <input type="text" name="name" placeholder="Example: Aashirvaad Atta" required>
+    <div class="header">
 
-        <label>Category</label>
-        <input type="text" name="category" placeholder="Example: Grocery">
-
-        <label>Unit</label>
-        <select name="unit" required>
-            <option value="kg">Kilogram (kg)</option>
-            <option value="gram">Gram (g)</option>
-            <option value="litre">Litre (L)</option>
-            <option value="ml">Millilitre (ml)</option>
-            <option value="piece">Piece</option>
-            <option value="packet">Packet</option>
-        </select>
-
-        <label>Stock</label>
-        <input
-            type="number"
-            name="stock"
-            step="0.001"
-            min="0"
-            placeholder="Example: 10"
-            required
-        >
-
-        <label>Purchase Price (₹)</label>
-        <input
-            type="number"
-            name="purchase_price"
-            step="0.01"
-            min="0"
-            placeholder="Example: 15.50"
-            required
-        >
-
-        <label>Selling Price (₹)</label>
-        <input
-            type="number"
-            name="selling_price"
-            step="0.01"
-            min="0"
-            placeholder="Example: 20.50"
-            required
-        >
-
-        <label>Barcode</label>
-        <input
-            type="text"
-            name="barcode"
-            placeholder="Optional"
-        >
-
-        <button type="submit">
+        <h1>
             ➕ Add Product
-        </button>
+        </h1>
 
-    </form>
+        <p>
+            Add a new product to your Kirana Shop
+        </p>
 
-    <a class="back" href="/">
-        ← Back to Products
-    </a>
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for category, message in messages %}
+
+                    <div class="message {{ category }}">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- FORM CARD -->
+
+    <div class="card">
+
+
+        <form
+            method="POST"
+            action="{{ url_for('add_product_page') }}"
+            id="productForm"
+        >
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+
+            <div class="form-grid">
+
+
+                <!-- PRODUCT NAME -->
+
+                <div class="full">
+
+                    <label for="name">
+
+                        Product Name
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Example: Tata Salt"
+                        required
+                        autocomplete="off"
+                    >
+
+                    <span class="help">
+                        Product ka naam enter karein.
+                    </span>
+
+                </div>
+
+
+                <!-- CATEGORY -->
+
+                <div>
+
+                    <label for="category_select">
+                        Category
+                    </label>
+
+                    <select
+                        id="category_select"
+                        onchange="handleDropdownChange(this, 'category')"
+                    >
+                        <option value="">-- Select Category --</option>
+
+                        {% for cat in categories %}
+                            <option value="{{ cat }}">{{ cat }}</option>
+                        {% endfor %}
+
+                        <option value="__new__">+ Add New Category</option>
+                    </select>
+
+                    <input
+                        type="text"
+                        id="category"
+                        name="category"
+                        placeholder="Naya category likho"
+                        autocomplete="off"
+                        style="display:none; margin-top:8px;"
+                        readonly
+                    >
+
+                    <span class="help">
+                        Example: Grocery, Snacks, Drinks
+                    </span>
+
+                </div>
+
+
+                <!-- BRAND -->
+
+                <div>
+
+                    <label for="brand_select">
+                        Brand Name
+                    </label>
+
+                    <select
+                        id="brand_select"
+                        onchange="handleDropdownChange(this, 'brand')"
+                    >
+                        <option value="">-- Select Brand --</option>
+
+                        {% for b in brands %}
+                            <option value="{{ b }}">{{ b }}</option>
+                        {% endfor %}
+
+                        <option value="__new__">+ Add New Brand</option>
+                    </select>
+
+                    <input
+                        type="text"
+                        id="brand"
+                        name="brand"
+                        placeholder="Naya brand likho"
+                        autocomplete="off"
+                        style="display:none; margin-top:8px;"
+                        readonly
+                    >
+
+                    <span class="help">
+                        Optional — product ki brand/company ka naam.
+                    </span>
+
+                </div>
+
+
+                <!-- UNIT -->
+
+                <div>
+
+                    <label for="unit">
+
+                        Unit
+                        <span class="required">*</span>
+
+                    </label>
+
+                    <select
+                        id="unit"
+                        name="unit"
+                        required
+                    >
+
+                        <option value="piece">
+                            Piece
+                        </option>
+
+                        <option value="kg">
+                            Kilogram (kg)
+                        </option>
+
+                        <option value="gm">
+                            Gram (gm)
+                        </option>
+
+                        <option value="liter">
+                            Liter (L)
+                        </option>
+
+                        <option value="ml">
+                            Milliliter (ml)
+                        </option>
+
+                        <option value="packet">
+                            Packet
+                        </option>
+
+                        <option value="box">
+                            Box
+                        </option>
+
+                        <option value="bottle">
+                            Bottle
+                        </option>
+
+                        <option value="dozen">
+                            Dozen
+                        </option>
+
+                    </select>
+
+                    <span class="help">
+                        Product ki selling unit select karein.
+                    </span>
+
+                </div>
+
+
+                <!-- BARCODE -->
+
+                <div class="full">
+
+                    <label for="barcode">
+                        Barcode
+                    </label>
+
+                    <input
+                        type="text"
+                        id="barcode"
+                        name="barcode"
+                        placeholder="Barcode number (optional)"
+                        autocomplete="off"
+                    >
+
+                    <span class="help">
+                        Barcode available nahi hai to blank chhod sakte hain.
+                    </span>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- PRICE SECTION -->
+
+            <div class="price-section">
+
+                <h2 class="section-title">
+                    💰 Price Details
+                </h2>
+
+
+                <div class="form-grid">
+
+
+                    <!-- PURCHASE PRICE -->
+
+                    <div>
+
+                        <label for="purchase_price">
+
+                            Purchase Price (₹)
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="purchase_price"
+                            name="purchase_price"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                            placeholder="0.00"
+                            required
+                        >
+
+                        <span class="help">
+                            Supplier se kharidne ka price.
+                        </span>
+
+                    </div>
+
+
+                    <!-- SELLING PRICE -->
+
+                    <div>
+
+                        <label for="selling_price">
+
+                            Selling Price (₹)
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="selling_price"
+                            name="selling_price"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                            placeholder="0.00"
+                            required
+                        >
+
+                        <span class="help">
+                            Customer ko bechne ka price.
+                        </span>
+
+                    </div>
+
+
+                    <!-- MRP -->
+
+                    <div>
+
+                        <label for="mrp">
+                            MRP (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="mrp"
+                            name="mrp"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                            placeholder="0.00"
+                        >
+
+                        <span class="help">
+                            Packet pe chhapa hua MRP (optional — bill mein reference ke liye dikhega).
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- STOCK SECTION -->
+
+            <div class="stock-section">
+
+                <h2 class="section-title">
+                    📦 Opening Stock
+                </h2>
+
+
+                <div class="form-grid">
+
+
+                    <div>
+
+                        <label for="stock">
+
+                            Stock
+                            <span class="required">*</span>
+
+                        </label>
+
+                        <input
+                            type="number"
+                            id="stock"
+                            name="stock"
+                            value="0"
+                            min="0"
+                            step="0.001"
+                            placeholder="0"
+                            required
+                        >
+
+                        <span class="help">
+                            Abhi shop me available quantity.
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+            <!-- PREVIEW -->
+
+            <div class="preview">
+
+                <h3>
+                    👁️ Product Preview
+                </h3>
+
+
+                <div class="preview-row">
+
+                    <span>
+                        Product
+                    </span>
+
+                    <strong id="previewName">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="preview-row">
+
+                    <span>
+                        Unit
+                    </span>
+
+                    <strong id="previewUnit">
+                        Piece
+                    </strong>
+
+                </div>
+
+
+                <div class="preview-row">
+
+                    <span>
+                        Purchase Price
+                    </span>
+
+                    <strong>
+                        ₹<span id="previewPurchase">
+                            0.00
+                        </span>
+                    </strong>
+
+                </div>
+
+
+                <div class="preview-row">
+
+                    <span>
+                        Selling Price
+                    </span>
+
+                    <strong>
+                        ₹<span id="previewSelling">
+                            0.00
+                        </span>
+                    </strong>
+
+                </div>
+
+
+                <div class="preview-row">
+
+                    <span>
+                        Opening Stock
+                    </span>
+
+                    <strong id="previewStock">
+                        0
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+
+                <a
+                    href="{{ url_for('products') }}"
+                    class="back-btn"
+                >
+                    ← Back to Products
+                </a>
+
+
+                <button
+                    type="submit"
+                    class="save-btn"
+                    id="saveButton"
+                >
+                    ✅ Save Product
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </div>
+
 
 </div>
+
+
+<script>
+
+
+/* =====================================================
+   CATEGORY / BRAND DROPDOWN — SELECT OR ADD NEW
+===================================================== */
+
+function handleDropdownChange(selectEl, fieldId) {
+
+    const textInput =
+        document.getElementById(fieldId);
+
+    if (selectEl.value === "__new__") {
+
+        textInput.style.display = "block";
+        textInput.value = "";
+        textInput.readOnly = false;
+        textInput.focus();
+
+    } else {
+
+        textInput.style.display = "none";
+        textInput.value = selectEl.value;
+        textInput.readOnly = true;
+
+    }
+
+}
+
+
+/* =====================================================
+   LIVE PREVIEW
+===================================================== */
+
+const nameInput =
+    document.getElementById("name");
+
+const unitInput =
+    document.getElementById("unit");
+
+const purchaseInput =
+    document.getElementById("purchase_price");
+
+const sellingInput =
+    document.getElementById("selling_price");
+
+const stockInput =
+    document.getElementById("stock");
+
+
+function updatePreview() {
+
+    document.getElementById(
+        "previewName"
+    ).textContent =
+        nameInput.value.trim() || "-";
+
+
+    document.getElementById(
+        "previewUnit"
+    ).textContent =
+        unitInput.options[
+            unitInput.selectedIndex
+        ].text;
+
+
+    const purchase =
+        parseFloat(
+            purchaseInput.value
+        ) || 0;
+
+
+    const selling =
+        parseFloat(
+            sellingInput.value
+        ) || 0;
+
+
+    const stock =
+        parseFloat(
+            stockInput.value
+        ) || 0;
+
+
+    document.getElementById(
+        "previewPurchase"
+    ).textContent =
+        purchase.toFixed(2);
+
+
+    document.getElementById(
+        "previewSelling"
+    ).textContent =
+        selling.toFixed(2);
+
+
+    document.getElementById(
+        "previewStock"
+    ).textContent =
+        stock;
+}
+
+
+nameInput.addEventListener(
+    "input",
+    updatePreview
+);
+
+unitInput.addEventListener(
+    "change",
+    updatePreview
+);
+
+purchaseInput.addEventListener(
+    "input",
+    updatePreview
+);
+
+sellingInput.addEventListener(
+    "input",
+    updatePreview
+);
+
+stockInput.addEventListener(
+    "input",
+    updatePreview
+);
+
+
+/* =====================================================
+   FORM VALIDATION
+===================================================== */
+
+document
+    .getElementById("productForm")
+    .addEventListener(
+        "submit",
+        function(event) {
+
+            const name =
+                nameInput.value.trim();
+
+
+            const purchase =
+                parseFloat(
+                    purchaseInput.value
+                ) || 0;
+
+
+            const selling =
+                parseFloat(
+                    sellingInput.value
+                ) || 0;
+
+
+            const stock =
+                parseFloat(
+                    stockInput.value
+                ) || 0;
+
+
+            if (!name) {
+
+                event.preventDefault();
+
+                alert(
+                    "Please enter product name."
+                );
+
+                nameInput.focus();
+
+                return;
+            }
+
+
+            if (purchase < 0) {
+
+                event.preventDefault();
+
+                alert(
+                    "Purchase price cannot be negative."
+                );
+
+                purchaseInput.focus();
+
+                return;
+            }
+
+
+            if (selling < 0) {
+
+                event.preventDefault();
+
+                alert(
+                    "Selling price cannot be negative."
+                );
+
+                sellingInput.focus();
+
+                return;
+            }
+
+
+            if (stock < 0) {
+
+                event.preventDefault();
+
+                alert(
+                    "Stock cannot be negative."
+                );
+
+                stockInput.focus();
+
+                return;
+            }
+
+
+            /* PREVENT DOUBLE SUBMIT */
+
+            const button =
+                document.getElementById(
+                    "saveButton"
+                );
+
+
+            button.disabled = true;
+
+            button.textContent =
+                "⏳ Saving Product...";
+
+        }
+    );
+
+
+/* =====================================================
+   INITIAL PREVIEW
+===================================================== */
+
+updatePreview();
+
+
+</script>
+
 
 </body>
 </html>

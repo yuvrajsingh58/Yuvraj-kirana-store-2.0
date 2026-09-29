@@ -2,115 +2,339 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Stock Management - Kirana Shop</title>
 
     <style>
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
             margin: 0;
             padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1250px;
             margin: auto;
         }
 
-        h1 {
-            text-align: center;
-            margin-bottom: 20px;
-        }
+        /* HEADER */
 
-        .buttons {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 11px 16px;
-            background: #007bff;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-        }
-
-        .green {
-            background: green;
-        }
-
-        .dark {
-            background: #333;
-        }
-
-        .section {
+        .header {
             background: white;
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 12px;
             margin-bottom: 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        h1,
+        h2 {
+            margin-top: 0;
+        }
+
+        .header h1 {
+            margin-bottom: 6px;
+        }
+
+        .small {
+            color: #777;
+            font-size: 13px;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #007bff;
+            font-weight: bold;
+        }
+
+        /* FLASH MESSAGE */
+
+        .flash {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .flash.success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .flash.error {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        .stat-title {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .stat-value {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        /* CARD */
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+
+            margin-bottom: 20px;
+
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+        }
+
+        /* ADD STOCK FORM */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                2fr
+                1fr
+                1fr
+                1fr
+                auto;
+
+            gap: 12px;
+
+            align-items: end;
+        }
+
+        label {
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 6px;
+        }
+
+        input,
+        select {
+            width: 100%;
+
+            padding: 11px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+
+            border-color: #007bff;
+
+            box-shadow: 0 0 0 2px rgba(0,123,255,0.1);
+        }
+
+        button {
+            border: none;
+
+            border-radius: 7px;
+
+            padding: 11px 16px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+        .btn-add {
+            background: #198754;
+
+            color: white;
+        }
+
+        .btn-add:hover {
+            background: #146c43;
+        }
+
+        /* SEARCH */
+
+        .search {
+            margin-bottom: 15px;
+        }
+
+        .search input {
+            border: 2px solid #007bff;
+
+            font-size: 16px;
+        }
+
+        /* TABLE */
+
+        .table-wrap {
             overflow-x: auto;
         }
 
         table {
             width: 100%;
+
             border-collapse: collapse;
-            min-width: 950px;
+
+            min-width: 900px;
         }
 
         th,
         td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: center;
+            padding: 13px 10px;
+
+            border-bottom: 1px solid #eee;
+
+            text-align: left;
+
+            vertical-align: middle;
         }
 
         th {
-            background: #333;
-            color: white;
+            background: #f8f9fa;
+
+            white-space: nowrap;
         }
 
-        tr:nth-child(even) {
-            background: #f8f8f8;
+        tr:hover {
+            background: #fafafa;
         }
 
-        input {
-            width: 100px;
-            padding: 7px;
-            box-sizing: border-box;
-        }
+        /* STOCK COLORS */
 
-        .add-stock {
-            background: green;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 5px;
-            cursor: pointer;
-        }
+        .stock-good {
+            color: #198754;
 
-        .low {
-            color: red;
             font-weight: bold;
         }
 
-        .good {
-            color: green;
+        .stock-low {
+            color: #fd7e14;
+
             font-weight: bold;
         }
+
+        .stock-out {
+            color: #dc3545;
+
+            font-weight: bold;
+        }
+
+        /* BADGES */
+
+        .badge {
+            display: inline-block;
+
+            padding: 5px 9px;
+
+            border-radius: 20px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+        .badge-good {
+            background: #d1e7dd;
+
+            color: #0f5132;
+        }
+
+        .badge-low {
+            background: #fff3cd;
+
+            color: #664d03;
+        }
+
+        .badge-out {
+            background: #f8d7da;
+
+            color: #842029;
+        }
+
+        /* EMPTY */
 
         .empty {
             text-align: center;
-            padding: 20px;
+
+            padding: 30px;
+
+            color: #777;
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 950px) {
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                align-items: flex-start;
+
+                flex-direction: column;
+            }
+
         }
 
     </style>
@@ -122,219 +346,941 @@
 
 <div class="container">
 
-    <h1>
-        📦 Stock Management
-    </h1>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div>
+
+            <h1>
+                📦 Stock Management
+            </h1>
+
+            <div class="small">
+                Manage product stock, purchase price and inventory status.
+            </div>
+
+        </div>
 
 
-    <!-- BUTTONS -->
-
-    <div class="buttons">
-
-        <a href="/"
-           class="button dark">
-            🏠 Dashboard
-        </a>
-
-        <a href="/products"
-           class="button">
-            📦 Products
-        </a>
-
-        <a href="/add-product"
-           class="button green">
-            ➕ Add Product
-        </a>
-
-        <a href="/billing"
-           class="button">
-            🧾 New Bill
+        <a
+            href="/"
+            class="back"
+        >
+            ← Back to Dashboard
         </a>
 
     </div>
 
 
-    <!-- STOCK TABLE -->
+    <!-- FLASH MESSAGES -->
 
-    <div class="section">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- STATISTICS -->
+
+    {% set ns = namespace(
+        total_qty=0,
+        total_value=0,
+        low=0,
+        out=0
+    ) %}
+
+
+    {% for product in products %}
+
+        {% set qty = product['stock']|float %}
+
+        {% set purchase =
+            product['purchase_price']|float
+        %}
+
+
+        {% set ns.total_qty =
+            ns.total_qty + qty
+        %}
+
+
+        {% set ns.total_value =
+            ns.total_value + (qty * purchase)
+        %}
+
+
+        {% if qty <= 0 %}
+
+            {% set ns.out =
+                ns.out + 1
+            %}
+
+        {% elif qty <= 5 %}
+
+            {% set ns.low =
+                ns.low + 1
+            %}
+
+        {% endif %}
+
+    {% endfor %}
+
+
+    <div class="stats">
+
+
+        <div class="stat">
+
+            <div class="stat-title">
+                Total Products
+            </div>
+
+            <div class="stat-value">
+                {{ products|length }}
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-title">
+                Total Stock Quantity
+            </div>
+
+            <div class="stat-value">
+                {{ "%.3f"|format(ns.total_qty) }}
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-title">
+                Low Stock
+            </div>
+
+            <div class="stat-value">
+                {{ ns.low }}
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-title">
+                Stock Value
+            </div>
+
+            <div class="stat-value">
+                ₹{{ "%.2f"|format(ns.total_value) }}
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ADD STOCK -->
+
+    <div class="card">
+
 
         <h2>
-            📊 Current Stock
+            ➕ Add Stock
         </h2>
 
 
-        <table>
+        <form
+            method="POST"
+            action="/add_stock"
+            class="form-grid"
+        >
 
-            <thead>
-
-                <tr>
-
-                    <th>ID</th>
-
-                    <th>Product</th>
-
-                    <th>Category</th>
-
-                    <th>Unit</th>
-
-                    <th>Current Stock</th>
-
-                    <th>Purchase Price</th>
-
-                    <th>Add Stock</th>
-
-                </tr>
-
-            </thead>
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
 
-            <tbody>
+
+            <!-- SEARCH PRODUCT -->
+
+            <div style="grid-column: 1 / -1;">
+
+                <label for="stockProductSearch">
+                    🔍 Search Product
+                </label>
+
+                <input
+                    type="text"
+                    id="stockProductSearch"
+                    placeholder="Type product name or scan/type barcode..."
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- PRODUCT -->
+
+            <div>
+
+                <label>
+                    Product
+                </label>
+
+
+                <select
+                    name="product_id"
+                    id="productSelect"
+                    required
+                >
+
+                    <option value="">
+                        Select Product
+                    </option>
+
+
+                    {% for product in products %}
+
+                        <option
+                            value="{{ product['id'] }}"
+                            data-name="{{ product['name']|lower }}"
+                            data-barcode="{{ product['barcode'] or '' }}"
+                            data-stock="{{ product['stock'] }}"
+                            data-unit="{{ product['unit'] or 'piece' }}"
+                        >
+
+                            {{ product['name'] }}
+
+                            — Current:
+                            {{ product['stock']|float }}
+
+                            {{ product['unit'] or 'piece' }}
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <!-- QUANTITY -->
+
+            <div>
+
+                <label>
+                    Quantity
+                </label>
+
+
+                <input
+                    type="number"
+                    name="quantity"
+                    min="0.001"
+                    step="0.001"
+                    placeholder="e.g. 10"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PURCHASE PRICE -->
+
+            <div>
+
+                <label>
+                    Purchase Price
+                </label>
+
+
+                <input
+                    type="number"
+                    name="purchase_price"
+                    min="0"
+                    step="0.01"
+                    placeholder="₹ Price"
+                    required
+                >
+
+            </div>
+
+
+            <!-- CURRENT STOCK -->
+
+            <div>
+
+                <label>
+                    Current Stock
+                </label>
+
+
+                <input
+                    type="text"
+                    id="currentStock"
+                    value="-"
+                    readonly
+                >
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="btn-add"
+            >
+                ➕ Add Stock
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+
+    <!-- INVENTORY -->
+
+    <div class="card">
+
+
+        <h2>
+            📋 Current Inventory
+        </h2>
+
+
+        <!-- SEARCH -->
+
+        <div class="search">
+
+            <label>
+                🔍 Search Product
+            </label>
+
+
+            <input
+                type="text"
+                id="stockSearch"
+                placeholder="Product name, category or barcode..."
+                autocomplete="off"
+            >
+
+        </div>
+
+
+        <div class="table-wrap">
+
+
+            {% if products %}
+
+
+            <table id="stockTable">
+
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            #
+                        </th>
+
+                        <th>
+                            Product
+                        </th>
+
+                        <th>
+                            Category
+                        </th>
+
+                        <th>
+                            Unit
+                        </th>
+
+                        <th>
+                            Stock
+                        </th>
+
+                        <th>
+                            Purchase Price
+                        </th>
+
+                        <th>
+                            Selling Price
+                        </th>
+
+                        <th>
+                            Stock Value
+                        </th>
+
+                        <th>
+                            Status
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
 
                 {% for product in products %}
 
-                <tr>
 
-                    <td>
-                        {{ product.id }}
-                    </td>
-
-
-                    <td>
-                        {{ product.name }}
-                    </td>
+                    {% set qty =
+                        product['stock']|float
+                    %}
 
 
-                    <td>
-                        {{ product.category or '-' }}
-                    </td>
+                    {% set purchase =
+                        product['purchase_price']|float
+                    %}
 
 
-                    <td>
-                        {{ product.unit }}
-                    </td>
+                    {% set selling =
+                        product['selling_price']|float
+                    %}
 
 
-                    <td>
-
-                        {% if product.stock <= 5 %}
-
-                        <span class="low">
-                            ⚠️ {{ product.stock }}
-                        </span>
-
-                        {% else %}
-
-                        <span class="good">
-                            {{ product.stock }}
-                        </span>
-
-                        {% endif %}
-
-                    </td>
+                    {% set value =
+                        qty * purchase
+                    %}
 
 
-                    <td>
-                        ₹{{ "%.2f"|format(product.purchase_price or 0) }}
-                    </td>
+                    <tr
+                        data-search="
+                            {{ product['name']|lower }}
+                            {{ (product['category'] or '')|lower }}
+                            {{ (product['barcode'] or '')|lower }}
+                        "
+                    >
 
 
-                    <td>
+                        <!-- NUMBER -->
 
-                        <form
-                            action="/add_stock"
-                            method="POST"
-                        >
-
-                            <input
-                                type="hidden"
-                                name="product_id"
-                                value="{{ product.id }}"
-                            >
+                        <td>
+                            {{ loop.index }}
+                        </td>
 
 
-                            <input
-                                type="number"
-                                name="quantity"
-                                placeholder="Qty"
-                                min="0.001"
-                                step="0.001"
-                                required
-                            >
+                        <!-- PRODUCT -->
+
+                        <td>
+
+                            <strong>
+                                {{ product['name'] }}
+                            </strong>
 
 
-                            <input
-                                type="number"
-                                name="purchase_price"
-                                placeholder="Price"
-                                min="0"
-                                step="0.01"
-                                value="{{ product.purchase_price or 0 }}"
-                                required
-                            >
+                            {% if product['barcode'] %}
+
+                                <div class="small">
+
+                                    Barcode:
+                                    {{ product['barcode'] }}
+
+                                </div>
+
+                            {% endif %}
+
+                        </td>
 
 
-                            <button
-                                type="submit"
-                                class="add-stock"
-                            >
-                                ➕ Add
-                            </button>
+                        <!-- CATEGORY -->
 
-                        </form>
-
-                    </td>
-
-                </tr>
+                        <td>
+                            {{ product['category'] or '-' }}
+                        </td>
 
 
-                {% else %}
+                        <!-- UNIT -->
 
-                <tr>
+                        <td>
+                            {{ product['unit'] or 'piece' }}
+                        </td>
 
-                    <td colspan="7"
-                        class="empty">
 
-                        📭 अभी कोई product उपलब्ध नहीं है।
+                        <!-- STOCK -->
 
-                    </td>
+                        <td>
 
-                </tr>
+
+                            {% if qty <= 0 %}
+
+                                <span class="stock-out">
+
+                                    {{ "%.3f"|format(qty) }}
+
+                                </span>
+
+
+                            {% elif qty <= 5 %}
+
+                                <span class="stock-low">
+
+                                    {{ "%.3f"|format(qty) }}
+
+                                </span>
+
+
+                            {% else %}
+
+                                <span class="stock-good">
+
+                                    {{ "%.3f"|format(qty) }}
+
+                                </span>
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                        <!-- PURCHASE PRICE -->
+
+                        <td>
+
+                            ₹{{ "%.2f"|format(purchase) }}
+
+                        </td>
+
+
+                        <!-- SELLING PRICE -->
+
+                        <td>
+
+                            ₹{{ "%.2f"|format(selling) }}
+
+                        </td>
+
+
+                        <!-- STOCK VALUE -->
+
+                        <td>
+
+                            <strong>
+
+                                ₹{{ "%.2f"|format(value) }}
+
+                            </strong>
+
+                        </td>
+
+
+                        <!-- STATUS -->
+
+                        <td>
+
+
+                            {% if qty <= 0 %}
+
+                                <span class="badge badge-out">
+                                    OUT OF STOCK
+                                </span>
+
+
+                            {% elif qty <= 5 %}
+
+                                <span class="badge badge-low">
+                                    LOW STOCK
+                                </span>
+
+
+                            {% else %}
+
+                                <span class="badge badge-good">
+                                    IN STOCK
+                                </span>
+
+                            {% endif %}
+
+
+                        </td>
+
+
+                    </tr>
+
 
                 {% endfor %}
 
-            </tbody>
 
-        </table>
+                </tbody>
+
+
+            </table>
+
+
+            <div
+                id="noResults"
+                class="empty"
+                style="display:none;"
+            >
+                🔍 No matching product found.
+            </div>
+
+
+            {% else %}
+
+
+                <div class="empty">
+
+                    📦 No products found.
+
+                    <br><br>
+
+                    Add products first from the
+                    Add Product page.
+
+                </div>
+
+
+            {% endif %}
+
+
+        </div>
+
 
     </div>
 
-
-    <!-- INFORMATION -->
-
-    <div class="section">
-
-        <h2>
-            ℹ️ Stock Information
-        </h2>
-
-        <p>
-            ⚠️ जिस product का stock <strong>5 या उससे कम</strong>
-            है, उसे Low Stock माना जाएगा।
-        </p>
-
-        <p>
-            ➕ Stock बढ़ाने के लिए Quantity और Purchase Price
-            भरकर <strong>Add</strong> button दबाएँ।
-        </p>
-
-        <p>
-            💰 Purchase Price बदलने पर product का नया
-            purchase price save हो जाएगा।
-        </p>
-
-    </div>
 
 </div>
+
+
+
+<script>
+
+/* =========================================
+   PRODUCT CURRENT STOCK
+========================================= */
+
+const productSelect =
+    document.getElementById("productSelect");
+
+
+const currentStock =
+    document.getElementById("currentStock");
+
+
+if (productSelect && currentStock) {
+
+    productSelect.addEventListener(
+        "change",
+        function () {
+
+            const option =
+                this.options[
+                    this.selectedIndex
+                ];
+
+
+            if (!this.value) {
+
+                currentStock.value = "-";
+
+                return;
+
+            }
+
+
+            const stock =
+                parseFloat(
+                    option.dataset.stock
+                );
+
+
+            const unit =
+                option.dataset.unit ||
+                "piece";
+
+
+            if (isNaN(stock)) {
+
+                currentStock.value = "-";
+
+                return;
+
+            }
+
+
+            currentStock.value =
+                stock + " " + unit;
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   SEARCH + AUTO-SELECT PRODUCT (Add Stock)
+   Jaise hi product ka naam type karte hain,
+   dropdown mein sirf matching products dikhte
+   hain — aur agar sirf ek hi match bacha ho
+   (ya Enter dabaya ho), wo automatically
+   select ho jaata hai.
+========================================= */
+
+const stockProductSearch =
+    document.getElementById("stockProductSearch");
+
+
+function filterStockProductOptions() {
+
+    const search =
+        stockProductSearch.value
+            .toLowerCase()
+            .trim();
+
+    const options =
+        productSelect.querySelectorAll("option");
+
+    let firstMatch = null;
+
+    let matchCount = 0;
+
+    options.forEach(function (option) {
+
+        if (!option.value) {
+
+            option.hidden = false;
+
+            return;
+
+        }
+
+        const name =
+            option.dataset.name || "";
+
+        const barcode =
+            (option.dataset.barcode || "").toLowerCase();
+
+        const isMatch =
+            search === "" ||
+            name.includes(search) ||
+            (barcode !== "" && barcode.includes(search));
+
+        option.hidden = !isMatch;
+
+        if (isMatch) {
+
+            matchCount++;
+
+            if (!firstMatch) {
+                firstMatch = option;
+            }
+
+        }
+
+    });
+
+    return { firstMatch: firstMatch, matchCount: matchCount };
+
+}
+
+
+function selectStockProduct(option) {
+
+    productSelect.value = option.value;
+
+    productSelect.dispatchEvent(
+        new Event("change")
+    );
+
+}
+
+
+if (stockProductSearch && productSelect) {
+
+    stockProductSearch.addEventListener(
+        "input",
+        function () {
+
+            const result =
+                filterStockProductOptions();
+
+            if (
+                stockProductSearch.value.trim() !== "" &&
+                result.matchCount === 1 &&
+                result.firstMatch
+            ) {
+
+                selectStockProduct(
+                    result.firstMatch
+                );
+
+            }
+
+        }
+    );
+
+
+    stockProductSearch.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (event.key === "Enter") {
+
+                event.preventDefault();
+
+                const result =
+                    filterStockProductOptions();
+
+                if (result.firstMatch) {
+
+                    selectStockProduct(
+                        result.firstMatch
+                    );
+
+                }
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   STOCK SEARCH
+========================================= */
+
+const searchInput =
+    document.getElementById(
+        "stockSearch"
+    );
+
+
+if (searchInput) {
+
+    searchInput.addEventListener(
+        "input",
+        function () {
+
+            const search =
+                this.value
+                    .toLowerCase()
+                    .trim();
+
+
+            const rows =
+                document.querySelectorAll(
+                    "#stockTable tbody tr"
+                );
+
+
+            let visible = 0;
+
+
+            rows.forEach(
+                function (row) {
+
+                    const text =
+                        row.dataset.search ||
+                        "";
+
+
+                    if (
+                        search === "" ||
+                        text.includes(search)
+                    ) {
+
+                        row.style.display =
+                            "";
+
+                        visible++;
+
+                    } else {
+
+                        row.style.display =
+                            "none";
+
+                    }
+
+                }
+            );
+
+
+            const noResults =
+                document.getElementById(
+                    "noResults"
+                );
+
+
+            if (noResults) {
+
+                noResults.style.display =
+                    visible === 0
+                        ? "block"
+                        : "none";
+
+            }
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   PREVENT DOUBLE SUBMIT
+========================================= */
+
+const stockForm =
+    document.querySelector(
+        'form[action="/add_stock"]'
+    );
+
+
+if (stockForm) {
+
+    stockForm.addEventListener(
+        "submit",
+        function () {
+
+            const button =
+                this.querySelector(
+                    "button[type='submit']"
+                );
+
+
+            if (button) {
+
+                button.disabled = true;
+
+                button.textContent =
+                    "⏳ Adding Stock...";
+
+            }
+
+        }
+    );
+
+}
+
+</script>
+
 
 </body>
 

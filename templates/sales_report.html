@@ -2,237 +2,364 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-    <title>Sales Report</title>
+    <title>Sales Report - Kirana Shop</title>
 
     <style>
-
         * {
             box-sizing: border-box;
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
             margin: 0;
             padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1250px;
             margin: auto;
         }
 
         .header {
             background: white;
-            padding: 20px;
-            border-radius: 10px;
+            padding: 22px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .header h1 {
+            margin: 0 0 8px;
             text-align: center;
-            margin-bottom: 20px;
         }
 
-        .filter {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
+        .header p {
+            margin: 0;
+            text-align: center;
+            color: #666;
         }
 
-        .filter form {
+        .top-bar {
             display: flex;
-            gap: 10px;
-            align-items: end;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
             flex-wrap: wrap;
         }
 
-        label {
-            font-weight: bold;
-            display: block;
-            margin-bottom: 6px;
-        }
-
-        input {
-            padding: 11px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 15px;
-        }
-
-        button {
-            padding: 11px 18px;
-            border: none;
-            border-radius: 6px;
+        .back {
+            text-decoration: none;
             background: #007bff;
             color: white;
+            padding: 11px 18px;
+            border-radius: 7px;
+        }
+
+        .back:hover {
+            background: #0056b3;
+        }
+
+        .date-form {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: white;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .date-form label {
+            font-weight: bold;
+        }
+
+        .date-form input {
+            padding: 9px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .date-form button {
+            padding: 9px 15px;
+            border: none;
+            background: #198754;
+            color: white;
+            border-radius: 6px;
             cursor: pointer;
-            font-size: 15px;
+        }
+
+        .date-form button:hover {
+            background: #146c43;
         }
 
         .cards {
             display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(200px, 1fr));
-
+            grid-template-columns: repeat(4, 1fr);
             gap: 15px;
-
             margin-bottom: 20px;
         }
 
         .card {
             background: white;
             padding: 20px;
-            border-radius: 10px;
-            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
         }
 
-        .card h3 {
-            margin-top: 0;
+        .card-title {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 8px;
         }
 
-        .number {
-            font-size: 28px;
+        .card-value {
+            font-size: 26px;
             font-weight: bold;
-            margin-top: 10px;
         }
 
-        .cash {
-            border-top: 5px solid green;
+        .sales-card {
+            border-left: 5px solid #007bff;
         }
 
-        .upi {
-            border-top: 5px solid #007bff;
+        .bill-card {
+            border-left: 5px solid #6f42c1;
         }
 
-        .credit {
-            border-top: 5px solid #dc3545;
+        .cash-card {
+            border-left: 5px solid #198754;
         }
 
-        .sales {
-            border-top: 5px solid #ff9800;
+        .upi-card {
+            border-left: 5px solid #0dcaf0;
+        }
+
+        .credit-card {
+            border-left: 5px solid #dc3545;
+            margin-bottom: 20px;
         }
 
         .section {
             background: white;
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .section h2 {
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .table-wrapper {
             overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-        }
-
-        th,
-        td {
-            padding: 11px;
-            border: 1px solid #ddd;
-            text-align: center;
+            min-width: 750px;
         }
 
         th {
-            background: #333;
-            color: white;
+            background: #f1f3f5;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
         }
 
-        .total {
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .amount {
             font-weight: bold;
-            font-size: 18px;
         }
 
-        .print {
-            background: #198754;
-            margin-bottom: 15px;
+        .cash {
+            color: #198754;
+            font-weight: bold;
         }
 
-        .back {
+        .upi {
+            color: #087990;
+            font-weight: bold;
+        }
+
+        .credit {
+            color: #dc3545;
+            font-weight: bold;
+        }
+
+        .view-btn {
             display: inline-block;
-            margin-top: 20px;
+            padding: 7px 12px;
+            background: #007bff;
+            color: white;
             text-decoration: none;
-            color: #007bff;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .view-btn:hover {
+            background: #0056b3;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        .print-btn {
+            border: none;
+            background: #343a40;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .print-btn:hover {
+            background: #212529;
+        }
+
+        @media (max-width: 950px) {
+
+            .cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .top-bar {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .date-form {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .date-form input,
+            .date-form button {
+                width: 100%;
+            }
+
+            .back {
+                text-align: center;
+            }
+
+            .card-value {
+                font-size: 23px;
+            }
+
         }
 
         @media print {
 
-            .filter,
-            .print,
-            .back {
-                display: none;
-            }
-
             body {
                 background: white;
+                padding: 0;
             }
 
-            .card,
+            .no-print {
+                display: none !important;
+            }
+
             .section,
+            .card,
             .header {
+                box-shadow: none;
                 border: 1px solid #ddd;
             }
+
+            .container {
+                max-width: 100%;
+            }
+
         }
-
     </style>
-
 </head>
-
 
 <body>
 
-
 <div class="container">
-
 
     <!-- HEADER -->
 
     <div class="header">
 
-        <h1>
-            📊 Sales Report
-        </h1>
+        <h1>📊 Sales Report</h1>
 
         <p>
-            Date:
-            <strong>
-                {{ selected_date }}
-            </strong>
+            Daily sales and payment report
         </p>
 
     </div>
 
 
-    <!-- DATE FILTER -->
+    <!-- TOP BAR -->
 
-    <div class="filter">
+    <div class="top-bar no-print">
 
-        <form method="GET"
-              action="/sales-report">
+        <a href="/" class="back">
+            ← Back to Dashboard
+        </a>
 
-            <div>
 
-                <label>
-                    Select Date
-                </label>
+        <form
+            method="GET"
+            action="/sales-report"
+            class="date-form"
+        >
 
-                <input
-                    type="date"
-                    name="date"
-                    value="{{ selected_date }}"
-                    required
-                >
+            <label for="date">
+                Select Date:
+            </label>
 
-            </div>
-
+            <input
+                type="date"
+                id="date"
+                name="date"
+                value="{{ selected_date }}"
+            >
 
             <button type="submit">
                 🔍 View Report
             </button>
 
         </form>
+
+
+        <button
+            type="button"
+            class="print-btn"
+            onclick="window.print()"
+        >
+            🖨️ Print Report
+        </button>
 
     </div>
 
@@ -242,197 +369,440 @@
     <div class="cards">
 
 
-        <div class="card sales">
+        <!-- TOTAL SALES -->
 
-            <h3>
+        <div class="card sales-card">
+
+            <div class="card-title">
                 💰 Total Sales
-            </h3>
+            </div>
 
-            <div class="number">
-                ₹{{ "%.2f"|format(total_sales) }}
+            <div class="card-value">
+                ₹{{ "%.2f"|format(total_sales or 0) }}
             </div>
 
         </div>
 
 
-        <div class="card">
+        <!-- TOTAL BILLS -->
 
-            <h3>
+        <div class="card bill-card">
+
+            <div class="card-title">
                 🧾 Total Bills
-            </h3>
+            </div>
 
-            <div class="number">
-                {{ total_bills }}
+            <div class="card-value">
+                {{ total_bills or 0 }}
             </div>
 
         </div>
 
 
-        <div class="card cash">
+        <!-- CASH -->
 
-            <h3>
+        <div class="card cash-card">
+
+            <div class="card-title">
                 💵 Cash Sales
-            </h3>
+            </div>
 
-            <div class="number">
-                ₹{{ "%.2f"|format(cash_sales) }}
+            <div class="card-value">
+                ₹{{ "%.2f"|format(cash_sales or 0) }}
             </div>
 
         </div>
 
 
-        <div class="card upi">
+        <!-- UPI -->
 
-            <h3>
+        <div class="card upi-card">
+
+            <div class="card-title">
                 📱 UPI Sales
-            </h3>
+            </div>
 
-            <div class="number">
-                ₹{{ "%.2f"|format(upi_sales) }}
+            <div class="card-value">
+                ₹{{ "%.2f"|format(upi_sales or 0) }}
             </div>
 
         </div>
-
-
-        <div class="card credit">
-
-            <h3>
-                📒 Credit / Udhaar
-            </h3>
-
-            <div class="number">
-                ₹{{ "%.2f"|format(credit_sales) }}
-            </div>
-
-        </div>
-
 
     </div>
 
 
-    <!-- BILL LIST -->
+    <!-- CREDIT -->
+
+    <div class="card credit-card">
+
+        <div class="card-title">
+            📒 Credit / Udhaar Sales
+        </div>
+
+        <div class="card-value">
+            ₹{{ "%.2f"|format(credit_sales or 0) }}
+        </div>
+
+    </div>
+
+
+    <!-- REPORT DATE -->
 
     <div class="section">
 
-        <button
-            class="print"
-            onclick="window.print()"
-        >
-            🖨️ Print Report
-        </button>
+        <h2>
+            📅 Report Details
+        </h2>
 
+        <p>
+            <strong>Date:</strong>
+            {{ selected_date }}
+        </p>
+
+        <p>
+            <strong>Total Sales:</strong>
+            ₹{{ "%.2f"|format(total_sales or 0) }}
+        </p>
+
+        <p>
+            <strong>Total Bills:</strong>
+            {{ total_bills or 0 }}
+        </p>
+
+    </div>
+
+
+    <!-- BILL HISTORY -->
+
+    <div class="section">
 
         <h2>
-            📋 Bills
+            🧾 Bills on {{ selected_date }}
         </h2>
 
 
         {% if bills %}
 
-        <table>
+        <div class="table-wrapper">
 
-            <thead>
+            <table>
 
-                <tr>
+                <thead>
 
-                    <th>
-                        Bill No
-                    </th>
+                    <tr>
 
-                    <th>
-                        Customer
-                    </th>
+                        <th>
+                            Bill No.
+                        </th>
 
-                    <th>
-                        Date & Time
-                    </th>
+                        <th>
+                            Customer
+                        </th>
 
-                    <th>
-                        Payment
-                    </th>
+                        <th>
+                            Date & Time
+                        </th>
 
-                    <th>
-                        Subtotal
-                    </th>
+                        <th>
+                            Payment
+                        </th>
 
-                    <th>
-                        Discount
-                    </th>
+                        <th>
+                            Subtotal
+                        </th>
 
-                    <th>
-                        Total
-                    </th>
+                        <th>
+                            Discount
+                        </th>
 
-                </tr>
+                        <th>
+                            Total
+                        </th>
 
-            </thead>
+                        <th>
+                            Action
+                        </th>
+
+                    </tr>
+
+                </thead>
 
 
-            <tbody>
+                <tbody>
 
-            {% for bill in bills %}
+                {% for bill in bills %}
 
-                <tr>
+                    <tr>
 
-                    <td>
-                        {{ bill.bill_number or bill.bill_no }}
-                    </td>
+                        <td>
+                            <strong>
+                                {{ bill['bill_number'] or ('INV-' ~ '%05d'|format(bill['id'])) }}
+                            </strong>
+                        </td>
 
-                    <td>
-                        {{ bill.customer_name or "Walk-in Customer" }}
-                    </td>
 
-                    <td>
-                        {{ bill.bill_date }}
-                    </td>
+                        <td>
 
-                    <td>
-                        {{ bill.payment_method or bill.payment_mode }}
-                    </td>
+                            {% if bill['customer_name'] %}
 
-                    <td>
-                        ₹{{ "%.2f"|format(bill.subtotal or 0) }}
-                    </td>
+                                {{ bill['customer_name'] }}
 
-                    <td>
-                        ₹{{ "%.2f"|format(bill.discount or 0) }}
-                    </td>
+                            {% else %}
 
-                    <td class="total">
-                        ₹{{ "%.2f"|format(bill.total or 0) }}
-                    </td>
+                                Walk-in Customer
 
-                </tr>
+                            {% endif %}
 
-            {% endfor %}
+                        </td>
 
-            </tbody>
 
-        </table>
+                        <td>
+                            {{ bill['bill_date'] or '-' }}
+                        </td>
+
+
+                        <td>
+
+                            {% set payment =
+                                bill['payment_method']
+                                or bill['payment_mode']
+                                or 'Cash'
+                            %}
+
+
+                            {% if payment == 'Cash' %}
+
+                                <span class="cash">
+                                    💵 Cash
+                                </span>
+
+                            {% elif payment == 'UPI' %}
+
+                                <span class="upi">
+                                    📱 UPI
+                                </span>
+
+                            {% else %}
+
+                                <span class="credit">
+                                    📒 Credit
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+
+                        <td class="amount">
+
+                            ₹{{ "%.2f"|format(
+                                bill['subtotal'] or 0
+                            ) }}
+
+                        </td>
+
+
+                        <td>
+
+                            ₹{{ "%.2f"|format(
+                                bill['discount'] or 0
+                            ) }}
+
+                        </td>
+
+
+                        <td class="amount">
+
+                            ₹{{ "%.2f"|format(
+                                bill['total'] or 0
+                            ) }}
+
+                        </td>
+
+
+                        <td>
+
+                            <a
+                                href="{{ url_for(
+                                    'view_bill',
+                                    id=bill['id']
+                                ) }}"
+                                class="view-btn"
+                            >
+                                👁️ View
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
 
 
         {% else %}
 
-        <p>
-            📭 इस date के लिए कोई bill नहीं मिला।
-        </p>
+        <div class="empty">
+
+            <h3>
+                📭 No bills found
+            </h3>
+
+            <p>
+                इस date पर अभी कोई sale नहीं हुई है।
+            </p>
+
+        </div>
 
         {% endif %}
-
 
     </div>
 
 
-    <a
-        href="/"
-        class="back"
-    >
-        ← Back to Dashboard
-    </a>
+    <!-- PAYMENT SUMMARY -->
+
+    <div class="section">
+
+        <h2>
+            💳 Payment Summary
+        </h2>
+
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>
+                            Payment Mode
+                        </th>
+
+                        <th>
+                            Amount
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    <tr>
+
+                        <td>
+                            💵 Cash
+                        </td>
+
+                        <td class="cash amount">
+                            ₹{{ "%.2f"|format(
+                                cash_sales or 0
+                            ) }}
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            📱 UPI
+                        </td>
+
+                        <td class="upi amount">
+                            ₹{{ "%.2f"|format(
+                                upi_sales or 0
+                            ) }}
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            📒 Credit / Udhaar
+                        </td>
+
+                        <td class="credit amount">
+                            ₹{{ "%.2f"|format(
+                                credit_sales or 0
+                            ) }}
+                        </td>
+
+                    </tr>
+
+
+                    <tr>
+
+                        <td>
+                            <strong>
+                                TOTAL
+                            </strong>
+                        </td>
+
+                        <td class="amount">
+
+                            <strong>
+                                ₹{{ "%.2f"|format(
+                                    total_sales or 0
+                                ) }}
+                            </strong>
+
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
 
 
 </div>
 
+
+<script>
+
+    // Automatically select today's date
+    // only if the server has not provided a date.
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        function () {
+
+            const dateInput =
+                document.getElementById("date");
+
+            if (
+                dateInput &&
+                !dateInput.value
+            ) {
+
+                const today =
+                    new Date()
+                        .toISOString()
+                        .split("T")[0];
+
+                dateInput.value = today;
+
+            }
+
+        }
+    );
+
+</script>
 
 </body>
 

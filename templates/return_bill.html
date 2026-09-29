@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Return Products - Bill {{ bill['bill_number'] }}</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f4f6f8;
+            font-family: Arial, sans-serif;
+            color: #222;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin: 7px 0 0;
+        }
+
+        .back {
+            text-decoration: none;
+            background: #6c757d;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .message.success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 10px 8px;
+            border-bottom: 2px solid #ddd;
+            font-size: 13px;
+            color: #555;
+            text-transform: uppercase;
+        }
+
+        td {
+            padding: 10px 8px;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+
+        input[type="number"] {
+            width: 100px;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input[type="number"]:disabled {
+            background: #f1f1f1;
+            color: #999;
+        }
+
+        .fully-returned {
+            color: #198754;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .save-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 13px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            width: 100%;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .info-box {
+            background: #fff3cd;
+            color: #664d03;
+            padding: 12px 15px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 600px) {
+
+            table, thead, tbody, tr, th, td {
+                display: block;
+            }
+
+            thead {
+                display: none;
+            }
+
+            tr {
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                padding: 10px;
+            }
+
+            td {
+                border: none;
+                padding: 5px 0;
+            }
+
+            td::before {
+                content: attr(data-label);
+                font-weight: bold;
+                display: inline-block;
+                width: 130px;
+                color: #555;
+                font-size: 12px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="header-top">
+
+            <div>
+
+                <h1>
+                    ↩ Return Products — Bill {{ bill['bill_number'] }}
+                </h1>
+
+                <p class="subtitle">
+                    Jo product customer wapas kar raha hai uski quantity bharo. Stock wapas add ho jayega aur bill ka total kam ho jayega.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('view_bill', id=bill['id']) }}" class="back">
+                ← Back to Bill
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="messages">
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+
+    <div class="info-box">
+        ℹ️ Return karne ke baad us quantity ka stock wapas add ho jayega aur bill ka total us hisaab se kam ho jayega. Agar ye credit/udhaar bill hai, to customer ka udhaar bhi automatically kam ho jayega.
+    </div>
+
+
+    <!-- FORM -->
+
+    <div class="box">
+
+        <form
+            method="POST"
+            action="{{ url_for('return_bill', id=bill['id']) }}"
+        >
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Product</th>
+                        <th>Sold Qty</th>
+                        <th>Already Returned</th>
+                        <th>Return Quantity</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in items %}
+
+                        {% set already = item['returned_quantity'] or 0 %}
+                        {% set remaining = item['quantity']|float - already|float %}
+
+                        <tr>
+
+                            <td data-label="Product">
+                                {{ item['product_name'] }}
+                                <input type="hidden" name="item_id" value="{{ item['id'] }}">
+                            </td>
+
+                            <td data-label="Sold Qty">
+                                {{ "%g"|format(item['quantity']|float) }} {{ item['unit'] or 'piece' }}
+                            </td>
+
+                            <td data-label="Already Returned">
+                                {{ "%g"|format(already|float) }}
+                            </td>
+
+                            <td data-label="Return Quantity">
+
+                                {% if remaining > 0 %}
+
+                                    <input
+                                        type="number"
+                                        name="return_quantity"
+                                        min="0"
+                                        max="{{ remaining }}"
+                                        step="0.001"
+                                        value="0"
+                                    >
+
+                                {% else %}
+
+                                    <input type="hidden" name="return_quantity" value="0">
+                                    <span class="fully-returned">
+                                        ✅ Fully Returned
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <button type="submit" class="save-btn">
+                ↩ Record Return
+            </button>
+
+        </form>
+
+    </div>
+
+
+</div>
+
+
+</body>
+</html>

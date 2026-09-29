@@ -8,57 +8,167 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Edit Product</title>
+    <title>Edit Product - Kirana Shop</title>
 
     <style>
 
+        .new-value-input {
+            margin-top: 8px;
+        }
+
+        .new-value-input.hidden-field {
+            display: none;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial;
-            background: #f2f2f2;
-            padding: 30px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            color: #222;
         }
 
         .container {
-            max-width: 500px;
+            max-width: 800px;
             margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 10px;
         }
 
-        h1 {
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
             text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .header h1 {
+            margin: 0;
+        }
+
+        .form-section {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
         }
 
         label {
             display: block;
-            margin-top: 15px;
             font-weight: bold;
+            margin-bottom: 7px;
         }
 
         input,
         select {
             width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
         }
 
-        button {
-            width: 100%;
-            padding: 12px;
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .product-id {
+            background: #eee;
+            cursor: not-allowed;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
             margin-top: 20px;
-            background: #007bff;
-            color: white;
+        }
+
+        button,
+        .button {
+            padding: 12px 18px;
             border: none;
-            border-radius: 5px;
-            font-size: 16px;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: bold;
+        }
+
+        .save {
+            background: #198754;
+        }
+
+        .save:hover {
+            background: #146c43;
         }
 
         .back {
-            display: block;
-            margin-top: 15px;
-            text-align: center;
+            background: #333;
+        }
+
+        .products {
+            background: #007bff;
+        }
+
+        .dashboard {
+            background: #6c757d;
+        }
+
+        .info {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+            border-radius: 5px;
+        }
+
+        .info p {
+            margin: 6px 0;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-section {
+                padding: 18px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            button,
+            .button {
+                width: 100%;
+                text-align: center;
+            }
+
         }
 
     </style>
@@ -70,156 +180,413 @@
 
 <div class="container">
 
-    <h1>
-        ✏️ Edit Product
-    </h1>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            ✏️ Edit Product
+        </h1>
+
+        <p>
+            Product ID:
+            <strong>
+                {{ product['id'] }}
+            </strong>
+        </p>
+
+    </div>
 
 
-    <form method="POST">
+    <!-- FORM -->
 
+    <div class="form-section">
 
-        <label>
-            Product Name
-        </label>
-
-        <input
-            type="text"
-            name="name"
-            value="{{ product.name }}"
-            required
+        <form
+            method="POST"
+            action="{{ url_for('edit_product', id=product['id']) }}"
         >
 
-
-        <label>
-            Category
-        </label>
-
-        <input
-            type="text"
-            name="category"
-            value="{{ product.category or '' }}"
-        >
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
 
-        <label>
-            Unit
-        </label>
 
-        <select name="unit">
+            <!-- PRODUCT NAME -->
 
-            <option
-                value="kg"
-                {% if product.unit == "kg" %}selected{% endif %}
-            >
-                Kilogram (kg)
-            </option>
+            <div class="form-group">
 
-            <option
-                value="gram"
-                {% if product.unit == "gram" %}selected{% endif %}
-            >
-                Gram (g)
-            </option>
+                <label>
+                    📦 Product Name *
+                </label>
 
-            <option
-                value="litre"
-                {% if product.unit == "litre" %}selected{% endif %}
-            >
-                Litre (L)
-            </option>
+                <input
+                    type="text"
+                    name="name"
+                    value="{{ product['name'] or '' }}"
+                    placeholder="Enter product name"
+                    required
+                >
 
-            <option
-                value="ml"
-                {% if product.unit == "ml" %}selected{% endif %}
-            >
-                Millilitre (ml)
-            </option>
-
-            <option
-                value="piece"
-                {% if product.unit == "piece" %}selected{% endif %}
-            >
-                Piece
-            </option>
-
-            <option
-                value="packet"
-                {% if product.unit == "packet" %}selected{% endif %}
-            >
-                Packet
-            </option>
-
-        </select>
+            </div>
 
 
-        <label>
-            Stock
-        </label>
+            <!-- CATEGORY + UNIT -->
 
-        <input
-            type="number"
-            name="stock"
-            value="{{ product.stock }}"
-            min="0"
-            step="0.001"
-            required
-        >
+            <div class="form-row">
 
 
-        <label>
-            Purchase Price (₹)
-        </label>
+                <div class="form-group">
 
-        <input
-            type="number"
-            name="purchase_price"
-            value="{{ product.purchase_price }}"
-            min="0"
-            step="0.01"
-            required
-        >
+                    <label>
+                        🏷️ Category
+                    </label>
 
+                    <select
+                        id="category_select"
+                        onchange="handleDropdownChange(this, 'category')"
+                    >
+                        <option value="">-- Select Category --</option>
 
-        <label>
-            Selling Price (₹)
-        </label>
+                        {% for cat in categories %}
+                            <option value="{{ cat }}" {% if cat == product['category'] %}selected{% endif %}>{{ cat }}</option>
+                        {% endfor %}
 
-        <input
-            type="number"
-            name="selling_price"
-            value="{{ product.selling_price }}"
-            min="0"
-            step="0.01"
-            required
-        >
+                        <option value="__new__">+ Add New Category</option>
+                    </select>
 
+                    <input
+                        type="text"
+                        id="category"
+                        name="category"
+                        value="{{ product['category'] or '' }}"
+                        placeholder="Naya category likho"
+                        class="new-value-input {% if product['category'] %}hidden-field{% endif %}"
+                        {% if product['category'] %}readonly{% endif %}
+                    >
 
-        <label>
-            Barcode
-        </label>
-
-        <input
-            type="text"
-            name="barcode"
-            value="{{ product.barcode or '' }}"
-        >
+                </div>
 
 
-        <button type="submit">
-            💾 Update Product
-        </button>
+                <div class="form-group">
 
-    </form>
+                    <label>
+                        🏭 Brand Name
+                    </label>
+
+                    <select
+                        id="brand_select"
+                        onchange="handleDropdownChange(this, 'brand')"
+                    >
+                        <option value="">-- Select Brand --</option>
+
+                        {% for b in brands %}
+                            <option value="{{ b }}" {% if b == product['brand'] %}selected{% endif %}>{{ b }}</option>
+                        {% endfor %}
+
+                        <option value="__new__">+ Add New Brand</option>
+                    </select>
+
+                    <input
+                        type="text"
+                        id="brand"
+                        name="brand"
+                        value="{{ product['brand'] or '' }}"
+                        placeholder="Naya brand likho"
+                        class="new-value-input {% if product['brand'] %}hidden-field{% endif %}"
+                        {% if product['brand'] %}readonly{% endif %}
+                    >
+
+                </div>
 
 
-    <a
-        href="/"
-        class="back"
-    >
-        ← Back to Dashboard
-    </a>
+                <div class="form-group">
+
+                    <label>
+                        ⚖️ Unit
+                    </label>
+
+                    <select name="unit">
+
+                        <option
+                            value="piece"
+                            {% if product['unit'] == 'piece' %}
+                                selected
+                            {% endif %}
+                        >
+                            Piece
+                        </option>
+
+                        <option
+                            value="kg"
+                            {% if product['unit'] == 'kg' %}
+                                selected
+                            {% endif %}
+                        >
+                            Kg
+                        </option>
+
+                        <option
+                            value="gm"
+                            {% if product['unit'] == 'gm' %}
+                                selected
+                            {% endif %}
+                        >
+                            Gram (gm)
+                        </option>
+
+                        <option
+                            value="liter"
+                            {% if product['unit'] == 'liter' %}
+                                selected
+                            {% endif %}
+                        >
+                            Liter (L)
+                        </option>
+
+                        <option
+                            value="ml"
+                            {% if product['unit'] == 'ml' %}
+                                selected
+                            {% endif %}
+                        >
+                            ML
+                        </option>
+
+                        <option
+                            value="packet"
+                            {% if product['unit'] == 'packet' %}
+                                selected
+                            {% endif %}
+                        >
+                            Packet
+                        </option>
+
+                        <option
+                            value="box"
+                            {% if product['unit'] == 'box' %}
+                                selected
+                            {% endif %}
+                        >
+                            Box
+                        </option>
+
+                        <option
+                            value="bottle"
+                            {% if product['unit'] == 'bottle' %}
+                                selected
+                            {% endif %}
+                        >
+                            Bottle
+                        </option>
+
+                        <option
+                            value="dozen"
+                            {% if product['unit'] == 'dozen' %}
+                                selected
+                            {% endif %}
+                        >
+                            Dozen
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- STOCK -->
+
+            <div class="form-group">
+
+                <label>
+                    📊 Stock
+                </label>
+
+                <input
+                    type="number"
+                    name="stock"
+                    value="{{ product['stock'] or 0 }}"
+                    min="0"
+                    step="0.001"
+                    required
+                >
+
+            </div>
+
+
+            <!-- PRICES -->
+
+            <div class="form-row">
+
+
+                <div class="form-group">
+
+                    <label>
+                        💰 Purchase Price (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="purchase_price"
+                        value="{{ product['purchase_price'] or 0 }}"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        💵 Selling Price (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="selling_price"
+                        value="{{ product['selling_price'] or 0 }}"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        🏷️ MRP (₹)
+                    </label>
+
+                    <input
+                        type="number"
+                        name="mrp"
+                        value="{{ product['mrp'] or 0 }}"
+                        min="0"
+                        step="0.01"
+                    >
+
+                </div>
+
+
+            </div>
+
+
+            <!-- BARCODE -->
+
+            <div class="form-group">
+
+                <label>
+                    🔢 Barcode
+                </label>
+
+                <input
+                    type="text"
+                    name="barcode"
+                    value="{{ product['barcode'] or '' }}"
+                    placeholder="Enter barcode"
+                >
+
+            </div>
+
+
+            <!-- BUTTONS -->
+
+            <div class="buttons">
+
+                <button
+                    type="submit"
+                    class="save"
+                >
+                    💾 Save Changes
+                </button>
+
+
+                <a
+                    href="{{ url_for('products') }}"
+                    class="button products"
+                >
+                    📦 Products
+                </a>
+
+
+                <a
+                    href="{{ url_for('home') }}"
+                    class="button dashboard"
+                >
+                    🏠 Dashboard
+                </a>
+
+            </div>
+
+
+        </form>
+
+
+        <!-- INFORMATION -->
+
+        <div class="info">
+
+            <strong>
+                ℹ️ Product Information
+            </strong>
+
+            <p>
+                • Product name और prices को बदल सकते हैं।
+            </p>
+
+            <p>
+                • Stock को manually भी update कर सकते हैं।
+            </p>
+
+            <p>
+                • Decimal price जैसे ₹15.50 भी डाल सकते हैं।
+            </p>
+
+            <p>
+                • Changes save करने के लिए
+                <strong>Save Changes</strong> दबाएँ।
+            </p>
+
+        </div>
+
+
+    </div>
+
 
 </div>
+
+<script>
+
+function handleDropdownChange(selectEl, fieldId) {
+
+    const textInput =
+        document.getElementById(fieldId);
+
+    if (selectEl.value === "__new__") {
+
+        textInput.style.display = "block";
+        textInput.value = "";
+        textInput.readOnly = false;
+        textInput.focus();
+
+    } else {
+
+        textInput.style.display = "none";
+        textInput.value = selectEl.value;
+        textInput.readOnly = true;
+
+    }
+
+}
+
+</script>
 
 </body>
 

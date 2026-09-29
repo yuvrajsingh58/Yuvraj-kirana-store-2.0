@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Bill {{ bill['bill_number'] }} - Kirana Shop</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #f4f6f8;
+            font-family: Arial, sans-serif;
+            color: #222;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin: 7px 0 0;
+        }
+
+        .back {
+            text-decoration: none;
+            background: #6c757d;
+            color: white;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .box h2 {
+            margin-top: 0;
+            font-size: 19px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        input,
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #0d6efd;
+        }
+
+        .customer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .messages {
+            margin-bottom: 18px;
+        }
+
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        .message.success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .message.error {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        .product-row {
+            display: grid;
+
+            grid-template-columns:
+                minmax(180px, 2fr)
+                .7fr
+                .7fr
+                .7fr
+                .8fr
+                .9fr
+                .8fr
+                1fr
+                auto;
+
+            gap: 10px;
+
+            align-items: end;
+
+            padding: 14px;
+
+            margin-bottom: 12px;
+
+            background: #f8f9fa;
+
+            border: 1px solid #ddd;
+
+            border-radius: 10px;
+        }
+
+        .info-box {
+            padding: 10px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            font-weight: bold;
+        }
+
+        .unit {
+            color: #555;
+        }
+
+        .stock {
+            color: #198754;
+        }
+
+        .mrp {
+            color: #888;
+        }
+
+        .rate {
+            font-weight: bold;
+        }
+
+        .item-discount {
+            color: #fd7e14;
+        }
+
+        .row-amount-input {
+            font-weight: bold;
+            color: #0d6efd;
+        }
+
+        .remove {
+            background: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            width: 38px;
+            height: 38px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .add-btn {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 15px;
+        }
+
+        .grand-total {
+            border-top: 2px solid #222;
+            margin-top: 8px;
+            padding-top: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .save-btn {
+            background: #198754;
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 16px;
+            width: 100%;
+            cursor: pointer;
+        }
+
+        @media (max-width: 900px) {
+
+            .product-row {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .customer-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .product-row {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="header-top">
+
+            <div>
+
+                <h1>
+                    ✏️ Edit Bill {{ bill['bill_number'] }}
+                </h1>
+
+                <p class="subtitle">
+                    Items, customer ya payment details change karo — stock automatically adjust ho jayega.
+                </p>
+
+            </div>
+
+            <a href="{{ url_for('view_bill', id=bill['id']) }}" class="back">
+                ← Back to Bill
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="messages">
+                {% for category, message in messages %}
+                    <div class="message {{ category }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+
+    <form
+        method="POST"
+        action="{{ url_for('edit_bill', id=bill['id']) }}"
+        id="editBillForm"
+    >
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+        <!-- CUSTOMER -->
+
+        <div class="box">
+
+            <h2>
+                Customer Details
+            </h2>
+
+            <div class="customer-grid">
+
+                <div>
+
+                    <label>
+                        Customer Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="customer_name"
+                        value="{{ bill['customer_name'] or '' }}"
+                    >
+
+                </div>
+
+                <div>
+
+                    <label>
+                        Mobile Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="customer_mobile"
+                        value="{{ bill['customer_mobile'] or '' }}"
+                    >
+
+                </div>
+
+                <div style="grid-column: 1 / -1;">
+
+                    <label>
+                        Address
+                    </label>
+
+                    <input
+                        type="text"
+                        name="customer_address"
+                        value=""
+                        placeholder="Customer address (optional)"
+                    >
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCTS -->
+
+        <div class="box">
+
+            <h2>
+                Products
+            </h2>
+
+            <div class="customer-grid" style="margin-bottom:15px;">
+
+                <div>
+                    <label for="productSearch">🔍 Search Product</label>
+                    <input
+                        type="text"
+                        id="productSearch"
+                        placeholder="Type product name..."
+                        autocomplete="off"
+                    >
+                </div>
+
+                <div>
+                    <label for="barcodeInput">📷 Scan Barcode</label>
+                    <input
+                        type="text"
+                        id="barcodeInput"
+                        placeholder="Barcode scan karo ya type karke Enter dabao..."
+                        autocomplete="off"
+                    >
+                </div>
+
+            </div>
+
+            <div id="productContainer">
+
+                {% for item in items %}
+
+                <div class="product-row">
+
+                    <div>
+
+                        <label>
+                            Product
+                        </label>
+
+                        <select
+                            name="product_id"
+                            class="product-select"
+                            required
+                        >
+
+                            <option value="">
+                                Select Product
+                            </option>
+
+                            {% for product in products %}
+
+                                <option
+                                    value="{{ product['id'] }}"
+                                    data-name="{{ product['name']|lower }}"
+                                    data-barcode="{{ product['barcode'] or '' }}"
+                                    data-price="{{ product['selling_price'] or 0 }}"
+                                    data-mrp="{{ product['mrp'] or 0 }}"
+                                    data-unit="{{ product['unit'] or 'piece' }}"
+                                    data-stock="{{ (product['stock'] or 0)|float + (item['quantity']|float if product['id'] == item['product_id'] else 0) }}"
+                                    {% if product['id'] == item['product_id'] %}selected{% endif %}
+                                >
+                                    {{ product['name'] }}
+                                    — ₹{{ "%.2f"|format(product['selling_price'] or 0) }}
+                                    / {{ product['unit'] or 'piece' }}
+                                </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div>
+                        <label>Unit</label>
+                        <select name="unit" class="unit">
+                            {% set current_unit = item['unit'] or 'piece' %}
+                            <option value="piece" {% if current_unit == 'piece' %}selected{% endif %}>piece</option>
+                            <option value="kg" {% if current_unit == 'kg' %}selected{% endif %}>kg</option>
+                            <option value="gm" {% if current_unit == 'gm' %}selected{% endif %}>gm</option>
+                            <option value="liter" {% if current_unit == 'liter' %}selected{% endif %}>liter</option>
+                            <option value="ml" {% if current_unit == 'ml' %}selected{% endif %}>ml</option>
+                            <option value="packet" {% if current_unit == 'packet' %}selected{% endif %}>packet</option>
+                            <option value="box" {% if current_unit == 'box' %}selected{% endif %}>box</option>
+                            <option value="bottle" {% if current_unit == 'bottle' %}selected{% endif %}>bottle</option>
+                            <option value="dozen" {% if current_unit == 'dozen' %}selected{% endif %}>dozen</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Stock</label>
+                        <div class="info-box stock">-</div>
+                    </div>
+
+                    <div>
+                        <label>Quantity</label>
+                        <input
+                            type="number"
+                            name="quantity"
+                            class="quantity"
+                            value="{{ item['quantity'] }}"
+                            min="0.001"
+                            step="0.001"
+                            required
+                        >
+                    </div>
+
+                    <div>
+                        <label>MRP</label>
+                        <div class="info-box mrp">
+                            {% if item['mrp'] and item['mrp']|float > 0 %}
+                                ₹{{ "%.2f"|format(item['mrp']|float) }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div>
+                        <label>Rate (₹)</label>
+                        <input
+                            type="number"
+                            name="rate"
+                            class="rate"
+                            value="{{ item['price'] }}"
+                            min="0"
+                            step="0.01"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Discount %</label>
+                        <input
+                            type="number"
+                            name="item_discount"
+                            class="item-discount"
+                            value="{{ item['discount_percent'] or 0 }}"
+                            min="0"
+                            max="100"
+                            step="0.01"
+                        >
+                    </div>
+
+                    <div>
+                        <label>Amount</label>
+                        <input
+                            type="number"
+                            name="row_amount"
+                            class="row-amount-input"
+                            value="{{ item['amount'] }}"
+                            min="0"
+                            step="0.01"
+                        >
+                    </div>
+
+                    <button type="button" class="remove" title="Remove product">✕</button>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <button type="button" class="add-btn" id="addProductBtn">
+                ➕ Add Another Product
+            </button>
+
+        </div>
+
+
+        <!-- SUMMARY + PAYMENT -->
+
+        <div class="box">
+
+            <h2>
+                Bill Summary
+            </h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span>₹<span id="grandTotalRaw">0.00</span></span>
+            </div>
+
+            <div>
+                <label>Overall Discount (₹)</label>
+                <input
+                    type="number"
+                    name="discount"
+                    id="billDiscount"
+                    value="{{ bill['discount'] or 0 }}"
+                    min="0"
+                    step="0.01"
+                >
+            </div>
+
+            <div class="summary-row grand-total">
+                <span>Grand Total</span>
+                <span>₹<span id="grandTotal">0.00</span></span>
+            </div>
+
+            <div style="margin-top:15px;">
+                <label>Payment Mode</label>
+                <select name="payment_mode" id="paymentMode">
+                    <option value="Cash" {% if bill['payment_method'] == 'Cash' %}selected{% endif %}>💵 Cash</option>
+                    <option value="UPI" {% if bill['payment_method'] == 'UPI' %}selected{% endif %}>📱 UPI</option>
+                    <option value="Credit" {% if bill['payment_method'] in ('Credit','Udhaar') %}selected{% endif %}>📒 Credit / Udhaar</option>
+                </select>
+            </div>
+
+            <div style="margin-top:15px;">
+                <label>Amount Received (₹)</label>
+                <input
+                    type="number"
+                    name="amount_received"
+                    value="{{ bill['amount_received'] if bill['amount_received'] is not none else '' }}"
+                    min="0"
+                    step="0.01"
+                >
+            </div>
+
+            <button type="submit" class="save-btn" style="margin-top:20px;">
+                💾 Save Changes
+            </button>
+
+        </div>
+
+    </form>
+
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   UPDATE ROW (on product select change)
+===================================================== */
+
+function updateRow(row) {
+
+    const select = row.querySelector(".product-select");
+    const unit = row.querySelector(".unit");
+    const stock = row.querySelector(".stock");
+    const mrpBox = row.querySelector(".mrp");
+    const rate = row.querySelector(".rate");
+    const discount = row.querySelector(".item-discount");
+
+    const option = select.options[select.selectedIndex];
+
+    if (!option || !option.value) {
+        unit.value = "piece";
+        stock.textContent = "-";
+        mrpBox.textContent = "-";
+        rate.value = 0;
+        discount.value = 0;
+        recalculateRowAmount(row);
+        return;
+    }
+
+    const price = parseFloat(option.dataset.price) || 0;
+    const mrpValue = parseFloat(option.dataset.mrp) || 0;
+    const productUnit = option.dataset.unit || "piece";
+    const availableStock = parseFloat(option.dataset.stock) || 0;
+
+    unit.value = productUnit;
+    stock.textContent = formatNumber(availableStock);
+    mrpBox.textContent = mrpValue > 0 ? "₹" + mrpValue.toFixed(2) : "-";
+    rate.value = price.toFixed(2);
+    discount.value = 0;
+
+    recalculateRowAmount(row);
+
+}
+
+function formatNumber(n) {
+    return (Math.round(n * 1000) / 1000).toString();
+}
+
+function recalculateRowAmount(row) {
+
+    const select = row.querySelector(".product-select");
+    const quantity = row.querySelector(".quantity");
+    const rate = row.querySelector(".rate");
+    const discount = row.querySelector(".item-discount");
+    const amountInput = row.querySelector(".row-amount-input");
+
+    const option = select.options[select.selectedIndex];
+
+    if (option && option.value) {
+
+        const availableStock = parseFloat(option.dataset.stock) || 0;
+        let qty = parseFloat(quantity.value) || 0;
+
+        if (qty > availableStock) {
+            quantity.value = availableStock;
+            alert("Only " + formatNumber(availableStock) + " stock is available.");
+        }
+
+    }
+
+    const qtyValue = parseFloat(quantity.value) || 0;
+    const rateValue = parseFloat(rate.value) || 0;
+    let discountValue = parseFloat(discount.value) || 0;
+
+    if (discountValue < 0) { discountValue = 0; discount.value = 0; }
+    if (discountValue > 100) { discountValue = 100; discount.value = 100; }
+
+    const amount = rateValue * qtyValue * (1 - discountValue / 100);
+
+    amountInput.value = amount.toFixed(2);
+
+    calculateTotal();
+
+}
+
+function calculateTotal() {
+
+    let subtotal = 0;
+
+    document.querySelectorAll(".row-amount-input").forEach(function(el) {
+        subtotal += parseFloat(el.value) || 0;
+    });
+
+    document.getElementById("grandTotalRaw").textContent = subtotal.toFixed(2);
+
+    const discount = parseFloat(document.getElementById("billDiscount").value) || 0;
+
+    let total = subtotal - discount;
+    if (total < 0) total = 0;
+
+    document.getElementById("grandTotal").textContent = total.toFixed(2);
+
+}
+
+function attachRowEvents(row) {
+
+    const select = row.querySelector(".product-select");
+    const quantity = row.querySelector(".quantity");
+    const rate = row.querySelector(".rate");
+    const itemDiscount = row.querySelector(".item-discount");
+    const amountInput = row.querySelector(".row-amount-input");
+    const remove = row.querySelector(".remove");
+
+    select.addEventListener("change", function() { updateRow(row); });
+    quantity.addEventListener("input", function() { recalculateRowAmount(row); });
+    rate.addEventListener("input", function() { recalculateRowAmount(row); });
+    itemDiscount.addEventListener("input", function() { recalculateRowAmount(row); });
+    amountInput.addEventListener("input", function() { calculateTotal(); });
+
+    remove.addEventListener("click", function() {
+
+        const rows = document.querySelectorAll(".product-row");
+
+        if (rows.length === 1) {
+            alert("At least one product row is required.");
+            return;
+        }
+
+        row.remove();
+        calculateTotal();
+
+    });
+
+}
+
+function addProductRow() {
+
+    const container = document.getElementById("productContainer");
+    const firstRow = document.querySelector(".product-row");
+    const newRow = firstRow.cloneNode(true);
+
+    newRow.querySelector(".product-select").value = "";
+    newRow.querySelector(".quantity").value = "1";
+    newRow.querySelector(".unit").value = "piece";
+    newRow.querySelector(".stock").textContent = "-";
+    newRow.querySelector(".mrp").textContent = "-";
+    newRow.querySelector(".rate").value = "0";
+    newRow.querySelector(".item-discount").value = "0";
+    newRow.querySelector(".row-amount-input").value = "0.00";
+
+    container.appendChild(newRow);
+    attachRowEvents(newRow);
+    calculateTotal();
+
+}
+
+document.getElementById("addProductBtn").addEventListener("click", addProductRow);
+
+document.getElementById("billDiscount").addEventListener("input", calculateTotal);
+
+
+/* =====================================================
+   SEARCH PRODUCT (filters every product dropdown)
+===================================================== */
+
+function searchProducts() {
+
+    const search =
+        document.getElementById("productSearch")
+            .value.toLowerCase().trim();
+
+    document.querySelectorAll(".product-select").forEach(function(select) {
+
+        Array.from(select.options).forEach(function(option) {
+
+            if (!option.value) {
+                option.hidden = false;
+                return;
+            }
+
+            const name = option.dataset.name || "";
+
+            option.hidden = search !== "" && !name.includes(search);
+
+        });
+
+    });
+
+}
+
+document.getElementById("productSearch")
+    .addEventListener("input", searchProducts);
+
+
+/* =====================================================
+   BARCODE SCANNER SUPPORT
+   Scanner keyboard ki tarah type karta hai aur ant mein
+   Enter chal jaata hai — usi barcode wale product ko
+   dhoondh kar bill mein add/qty-increment kar dete hain.
+===================================================== */
+
+const barcodeMap = {};
+
+document.querySelectorAll(".product-select option[data-barcode]")
+    .forEach(function(option) {
+
+        const code = option.dataset.barcode;
+
+        if (code) {
+            barcodeMap[code] = option;
+        }
+
+    });
+
+function findEmptyOrMatchingRow(productId) {
+
+    const rows = document.querySelectorAll(".product-row");
+
+    let matchingRow = null;
+    let emptyRow = null;
+
+    rows.forEach(function(row) {
+
+        const select = row.querySelector(".product-select");
+
+        if (select.value === productId) {
+            matchingRow = row;
+        } else if (select.value === "" && !emptyRow) {
+            emptyRow = row;
+        }
+
+    });
+
+    return { matchingRow: matchingRow, emptyRow: emptyRow };
+
+}
+
+function handleBarcodeScan() {
+
+    const input = document.getElementById("barcodeInput");
+    const barcode = input.value.trim();
+
+    input.value = "";
+
+    if (!barcode) {
+        return;
+    }
+
+    const matchedOption = barcodeMap[barcode];
+
+    if (!matchedOption) {
+        alert("❌ Is barcode (" + barcode + ") ka koi product nahi mila.");
+        input.focus();
+        return;
+    }
+
+    const productId = matchedOption.value;
+    const found = findEmptyOrMatchingRow(productId);
+
+    if (found.matchingRow) {
+
+        const qtyInput = found.matchingRow.querySelector(".quantity");
+        qtyInput.value = (parseFloat(qtyInput.value) || 0) + 1;
+        qtyInput.dispatchEvent(new Event("input"));
+        input.focus();
+        return;
+
+    }
+
+    let targetRow = found.emptyRow;
+
+    if (!targetRow) {
+        addProductRow();
+        const allRows = document.querySelectorAll(".product-row");
+        targetRow = allRows[allRows.length - 1];
+    }
+
+    const select = targetRow.querySelector(".product-select");
+    select.value = productId;
+    select.dispatchEvent(new Event("change"));
+
+    input.focus();
+
+}
+
+document.getElementById("barcodeInput").addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        event.preventDefault();
+        handleBarcodeScan();
+    }
+
+});
+
+
+document.querySelectorAll(".product-row").forEach(function(row) {
+
+    // populate stock display text for pre-filled rows
+    const select = row.querySelector(".product-select");
+    const option = select.options[select.selectedIndex];
+
+    if (option && option.value) {
+        const availableStock = parseFloat(option.dataset.stock) || 0;
+        row.querySelector(".stock").textContent = formatNumber(availableStock);
+    }
+
+    attachRowEvents(row);
+
+});
+
+calculateTotal();
+
+document.getElementById("editBillForm").addEventListener("submit", function(event) {
+
+    const paymentMode = document.getElementById("paymentMode").value;
+    const customerName = document.querySelector('input[name="customer_name"]').value.trim();
+
+    if (paymentMode === "Credit" && customerName === "") {
+        event.preventDefault();
+        alert("Credit/Udhaar bill ke liye customer ka naam zaroor bharein.");
+    }
+
+});
+
+</script>
+
+
+</body>
+</html>

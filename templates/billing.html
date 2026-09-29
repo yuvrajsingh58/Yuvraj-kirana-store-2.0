@@ -17,237 +17,362 @@
         }
 
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
             margin: 0;
             padding: 20px;
+            background: #f4f6f8;
+            font-family: Arial, sans-serif;
+            color: #222;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1250px;
             margin: auto;
         }
+
+        /* HEADER */
 
         .header {
             background: white;
             padding: 20px;
-            border-radius: 10px;
+            border-radius: 14px;
             margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.08);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
         }
 
         h1 {
-            text-align: center;
             margin: 0;
+            font-size: 30px;
         }
 
-        .customer,
-        .products,
-        .summary {
+        .subtitle {
+            color: #777;
+            margin: 7px 0 0;
+        }
+
+        .back {
+            text-decoration: none;
+            color: #0d6efd;
+            font-weight: bold;
+        }
+
+        /* FLASH */
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 9px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .flash.success {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .flash.error {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        /* COMMON BOX */
+
+        .box {
             background: white;
-            padding: 20px;
-            border-radius: 10px;
+            padding: 22px;
+            border-radius: 14px;
             margin-bottom: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,.07);
         }
 
-        .row {
+        .box h2 {
+            margin-top: 0;
+        }
+
+        /* CUSTOMER */
+
+        .customer-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: 1fr 1fr;
             gap: 15px;
         }
 
         label {
             display: block;
             font-weight: bold;
-            margin-bottom: 6px;
+            margin-bottom: 7px;
         }
 
         input,
         select {
             width: 100%;
-            padding: 11px;
+            padding: 12px;
             border: 1px solid #ccc;
-            border-radius: 6px;
+            border-radius: 7px;
             font-size: 15px;
+            background: white;
+        }
+
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 2px rgba(13,110,253,.12);
         }
 
         /* SEARCH */
 
-        .search-box {
-            margin-bottom: 15px;
+        .search-area {
+            position: relative;
+            margin-bottom: 18px;
         }
 
-        .search-box input {
-            border: 2px solid #007bff;
+        #productSearch {
+            border: 2px solid #0d6efd;
             font-size: 17px;
+            padding: 14px;
         }
+
+        .search-help {
+            color: #777;
+            font-size: 13px;
+            margin-top: 6px;
+        }
+
+        /* PRODUCT ROW */
 
         .product-row {
             display: grid;
+
             grid-template-columns:
-                2fr 0.8fr 1fr 1fr 1fr auto;
+                minmax(180px, 2fr)
+                .7fr
+                .7fr
+                .7fr
+                .8fr
+                .9fr
+                .8fr
+                1fr
+                auto;
 
             gap: 10px;
+
             align-items: end;
 
+            padding: 14px;
+
             margin-bottom: 12px;
-            padding: 12px;
 
             background: #f8f9fa;
 
             border: 1px solid #ddd;
-            border-radius: 8px;
+
+            border-radius: 10px;
         }
 
-        .unit-box,
-        .stock-box,
-        .price-box,
-        .amount {
-            padding: 11px;
+        .info-box {
+            min-height: 44px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 10px;
 
             background: white;
 
             border: 1px solid #ddd;
-            border-radius: 6px;
 
-            min-height: 42px;
-        }
+            border-radius: 7px;
 
-        .amount {
             font-weight: bold;
-            text-align: right;
         }
 
-        .stock-box {
+        .unit {
+            color: #555;
+        }
+
+        .stock {
             color: #198754;
+        }
+
+        .mrp {
+            color: #888;
+            justify-content: center;
+        }
+
+        .rate {
             font-weight: bold;
         }
 
-        .remove {
-            background: #dc3545;
-            color: white;
-
-            border: none;
-
-            padding: 11px 14px;
-
-            border-radius: 6px;
-
-            cursor: pointer;
-
-            font-size: 16px;
+        .item-discount {
+            color: #fd7e14;
         }
 
-        .remove:hover {
-            background: #b02a37;
-        }
-
-        .add {
-            background: #007bff;
-            color: white;
-
-            border: none;
-
-            padding: 12px 18px;
-
-            border-radius: 6px;
-
-            cursor: pointer;
-
+        .row-amount-input {
+            font-weight: bold;
+            color: #0d6efd;
             font-size: 15px;
         }
 
-        .add:hover {
-            background: #0056b3;
+        .amount {
+            justify-content: flex-end;
+            color: #0d6efd;
+            font-size: 17px;
+        }
+
+        /* REMOVE */
+
+        .remove {
+            height: 44px;
+            min-width: 45px;
+
+            border: none;
+            border-radius: 7px;
+
+            background: #dc3545;
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+        }
+
+        .remove:hover {
+            background: #bb2d3b;
+        }
+
+        /* ADD */
+
+        .add-btn {
+            border: none;
+            border-radius: 8px;
+
+            padding: 13px 18px;
+
+            background: #0d6efd;
+            color: white;
+
+            font-weight: bold;
+            font-size: 15px;
+
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #0b5ed7;
+        }
+
+        /* SUMMARY */
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .summary-left {
+            max-width: 400px;
         }
 
         .summary-row {
             display: flex;
             justify-content: space-between;
-
             align-items: center;
 
-            margin: 12px 0;
+            padding: 10px 0;
 
-            font-size: 18px;
+            font-size: 17px;
         }
 
-        .discount-box {
-            width: 180px;
+        .discount {
+            max-width: 180px;
         }
 
-        .grand-total {
-            font-size: 30px;
-            font-weight: bold;
-
-            border-top: 2px solid #333;
-
+        .total-box {
+            border-top: 2px solid #222;
+            margin-top: 10px;
             padding-top: 15px;
 
-            margin-top: 15px;
+            display: flex;
+            justify-content: space-between;
+
+            font-size: 28px;
+            font-weight: bold;
         }
 
-        .payment-box {
-            margin-top: 20px;
+        .payment {
+            margin-top: 10px;
         }
 
-        .submit {
+        .create-btn {
             width: 100%;
 
-            background: green;
-            color: white;
+            margin-top: 18px;
+
+            padding: 17px;
 
             border: none;
+            border-radius: 9px;
 
-            padding: 16px;
-
-            border-radius: 7px;
+            background: #198754;
+            color: white;
 
             font-size: 19px;
+            font-weight: bold;
 
             cursor: pointer;
-
-            margin-top: 20px;
         }
 
-        .submit:hover {
-            background: #087f23;
+        .create-btn:hover {
+            background: #157347;
         }
 
-        .back {
-            display: inline-block;
-
-            margin-top: 5px;
-
-            text-decoration: none;
-
-            color: #007bff;
+        .create-btn:disabled {
+            background: #777;
+            cursor: not-allowed;
         }
 
-        .empty-message {
+        /* EMPTY */
+
+        .empty {
             text-align: center;
-
-            padding: 20px;
-
+            padding: 30px;
             color: #777;
         }
 
         /* MOBILE */
 
-        @media (max-width: 850px) {
+        @media (max-width: 950px) {
 
             .product-row {
-                grid-template-columns: 1fr 1fr;
+                grid-template-columns: 1fr 1fr 1fr;
+            }
+
+            .summary-grid {
+                grid-template-columns: 1fr;
             }
 
         }
 
-        @media (max-width: 600px) {
+        @media (max-width: 650px) {
 
             body {
                 padding: 10px;
             }
 
-            .row {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .customer-grid {
                 grid-template-columns: 1fr;
             }
 
@@ -255,8 +380,12 @@
                 grid-template-columns: 1fr;
             }
 
-            .discount-box {
-                width: 100%;
+            .summary-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .total-box {
+                font-size: 23px;
             }
 
         }
@@ -268,7 +397,6 @@
 
 <body>
 
-
 <div class="container">
 
 
@@ -276,31 +404,70 @@
 
     <div class="header">
 
-        <h1>
-            🧾 Fast Billing
-        </h1>
+        <div class="header-top">
+
+            <div>
+
+                <h1>
+                    🧾 Fast Billing
+                </h1>
+
+                <p class="subtitle">
+                    Create a new customer bill
+                </p>
+
+            </div>
+
+            <a
+                href="{{ url_for('home') }}"
+                class="back"
+            >
+                ← Dashboard
+            </a>
+
+        </div>
 
     </div>
 
 
+    <!-- FLASH -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="flash {{ category }}">
+                    {{ message }}
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+
     <form
         method="POST"
-        action="/create_bill"
+        action="{{ url_for('create_bill') }}"
         id="billForm"
     >
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
 
 
         <!-- CUSTOMER -->
 
-        <div class="customer">
+        <div class="box">
 
             <h2>
                 👤 Customer Details
             </h2>
 
-
-            <div class="row">
-
+            <div class="customer-grid">
 
                 <div>
 
@@ -311,7 +478,9 @@
                     <input
                         type="text"
                         name="customer_name"
+                        id="customerName"
                         placeholder="Customer name"
+                        autocomplete="off"
                     >
 
                 </div>
@@ -326,12 +495,38 @@
                     <input
                         type="text"
                         name="customer_mobile"
+                        id="customerMobile"
                         placeholder="Mobile number"
+                        maxlength="15"
+                        autocomplete="off"
                     >
 
                 </div>
 
 
+                <div style="grid-column: 1 / -1;">
+
+                    <label>
+                        Address
+                    </label>
+
+                    <input
+                        type="text"
+                        name="customer_address"
+                        id="customerAddress"
+                        placeholder="Customer address (optional)"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <div
+                id="customerLookupNote"
+                style="display:none; margin-top:10px; padding:8px 12px; border-radius:6px; font-size:13px; font-weight:bold;"
+            >
             </div>
 
         </div>
@@ -339,7 +534,7 @@
 
         <!-- PRODUCTS -->
 
-        <div class="products">
+        <div class="box">
 
             <h2>
                 📦 Products
@@ -348,7 +543,7 @@
 
             <!-- SEARCH -->
 
-            <div class="search-box">
+            <div class="search-area">
 
                 <label>
                     🔍 Search Product
@@ -357,10 +552,35 @@
                 <input
                     type="text"
                     id="productSearch"
-                    placeholder="Product name se search karein..."
-                    oninput="searchProducts()"
+                    placeholder="Type product name..."
                     autocomplete="off"
                 >
+
+                <div class="search-help">
+                    Search works inside every product dropdown.
+                </div>
+
+            </div>
+
+
+            <!-- BARCODE SCAN -->
+
+            <div class="search-area" style="margin-top:12px;">
+
+                <label for="barcodeInput">
+                    📷 Scan Barcode
+                </label>
+
+                <input
+                    type="text"
+                    id="barcodeInput"
+                    placeholder="Barcode scan karo ya type karke Enter dabao..."
+                    autocomplete="off"
+                >
+
+                <div class="search-help">
+                    Scanner se barcode scan karte hi product automatically bill mein add ho jayega.
+                </div>
 
             </div>
 
@@ -384,7 +604,6 @@
                         <select
                             name="product_id"
                             class="product-select"
-                            onchange="updateRow(this)"
                             required
                         >
 
@@ -398,15 +617,18 @@
                             <option
                                 value="{{ product['id'] }}"
                                 data-name="{{ product['name']|lower }}"
-                                data-price="{{ product['selling_price'] }}"
+                                data-price="{{ product['selling_price'] or 0 }}"
+                                data-mrp="{{ product['mrp'] or 0 }}"
                                 data-unit="{{ product['unit'] or 'piece' }}"
-                                data-stock="{{ product['stock'] }}"
+                                data-stock="{{ product['stock'] or 0 }}"
+                                data-barcode="{{ product['barcode'] or '' }}"
                             >
 
                                 {{ product['name'] }}
-
-                                - ₹{{ "%.2f"|format(product['selling_price']) }}
-
+                                {% if product['brand'] %}
+                                    ({{ product['brand'] }})
+                                {% endif %}
+                                — ₹{{ "%.2f"|format(product['selling_price'] or 0) }}
                                 / {{ product['unit'] or 'piece' }}
 
                             </option>
@@ -426,9 +648,17 @@
                             Unit
                         </label>
 
-                        <div class="unit-box unit">
-                            -
-                        </div>
+                        <select name="unit" class="unit">
+                            <option value="piece">piece</option>
+                            <option value="kg">kg</option>
+                            <option value="gm">gm</option>
+                            <option value="liter">liter</option>
+                            <option value="ml">ml</option>
+                            <option value="packet">packet</option>
+                            <option value="box">box</option>
+                            <option value="bottle">bottle</option>
+                            <option value="dozen">dozen</option>
+                        </select>
 
                     </div>
 
@@ -441,7 +671,7 @@
                             Stock
                         </label>
 
-                        <div class="stock-box stock">
+                        <div class="info-box stock">
                             -
                         </div>
 
@@ -463,8 +693,63 @@
                             value="1"
                             min="0.001"
                             step="0.001"
-                            oninput="updateRow(this)"
                             required
+                        >
+
+                    </div>
+
+
+                    <!-- MRP -->
+
+                    <div>
+
+                        <label>
+                            MRP
+                        </label>
+
+                        <div class="info-box mrp">
+                            -
+                        </div>
+
+                    </div>
+
+
+                    <!-- RATE -->
+
+                    <div>
+
+                        <label>
+                            Rate (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="rate"
+                            class="rate"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                        >
+
+                    </div>
+
+
+                    <!-- DISCOUNT % -->
+
+                    <div>
+
+                        <label>
+                            Discount %
+                        </label>
+
+                        <input
+                            type="number"
+                            name="item_discount"
+                            class="item-discount"
+                            value="0"
+                            min="0"
+                            max="100"
+                            step="0.01"
                         >
 
                     </div>
@@ -478,13 +763,14 @@
                             Amount
                         </label>
 
-                        <div class="amount">
-
-                            ₹<span class="row-total">
-                                0.00
-                            </span>
-
-                        </div>
+                        <input
+                            type="number"
+                            name="row_amount"
+                            class="row-amount-input"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                        >
 
                     </div>
 
@@ -494,7 +780,7 @@
                     <button
                         type="button"
                         class="remove"
-                        onclick="removeRow(this)"
+                        title="Remove product"
                     >
                         ✕
                     </button>
@@ -502,127 +788,160 @@
 
                 </div>
 
-
             </div>
 
 
             <button
                 type="button"
-                class="add"
-                onclick="addProductRow()"
+                class="add-btn"
+                id="addProductBtn"
             >
                 ➕ Add Another Product
             </button>
-
 
         </div>
 
 
         <!-- SUMMARY -->
 
-        <div class="summary">
+        <div class="box">
+
+            <h2>
+                💰 Bill Summary
+            </h2>
 
 
-            <!-- SUBTOTAL -->
-
-            <div class="summary-row">
-
-                <span>
-                    Subtotal
-                </span>
-
-                <strong>
-                    ₹<span id="subtotal">0.00</span>
-                </strong>
-
-            </div>
+            <div class="summary-grid">
 
 
-            <!-- DISCOUNT -->
+                <!-- LEFT -->
 
-            <div class="summary-row">
+                <div class="summary-left">
 
-                <div>
+                    <div class="summary-row">
 
-                    <label>
-                        Discount (₹)
-                    </label>
+                        <span>
+                            Subtotal
+                        </span>
 
-                    <input
-                        type="number"
-                        name="discount"
-                        id="discount"
-                        class="discount-box"
-                        value="0"
-                        min="0"
-                        step="0.01"
-                        oninput="calculateTotal()"
-                    >
+                        <strong>
+                            ₹<span id="subtotal">
+                                0.00
+                            </span>
+                        </strong>
+
+                    </div>
+
+
+                    <div class="summary-row">
+
+                        <label
+                            for="discount"
+                            style="margin:0;"
+                        >
+                            Discount (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="discount"
+                            id="discount"
+                            class="discount"
+                            value="0"
+                            min="0"
+                            step="0.01"
+                        >
+
+                    </div>
+
+
+                    <div class="total-box">
+
+                        <span>
+                            TOTAL
+                        </span>
+
+                        <span>
+                            ₹<span id="grandTotal">
+                                0.00
+                            </span>
+                        </span>
+
+                    </div>
 
                 </div>
 
 
+                <!-- RIGHT -->
+
+                <div>
+
+                    <div class="payment">
+
+                        <label>
+                            💳 Payment Mode
+                        </label>
+
+                        <select
+                            name="payment_mode"
+                            id="paymentMode"
+                            required
+                        >
+
+                            <option value="Cash">
+                                💵 Cash
+                            </option>
+
+                            <option value="UPI">
+                                📱 UPI
+                            </option>
+
+                            <option value="Credit">
+                                📒 Credit / Udhaar
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="payment" style="margin-top:12px;">
+
+                        <label for="amountReceived">
+                            💰 Customer ne kitna diya (₹)
+                        </label>
+
+                        <input
+                            type="number"
+                            name="amount_received"
+                            id="amountReceived"
+                            placeholder="Example: 500"
+                            min="0"
+                            step="0.01"
+                        >
+
+                        <div
+                            id="changeNote"
+                            style="display:none; margin-top:8px; padding:10px 12px; border-radius:6px; font-weight:bold; font-size:14px;"
+                        >
+                        </div>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="create-btn"
+                        id="createBillBtn"
+                    >
+
+                        🧾 Create Bill
+
+                    </button>
+
+                </div>
+
             </div>
-
-
-            <!-- TOTAL -->
-
-            <div class="summary-row grand-total">
-
-                <span>
-                    TOTAL
-                </span>
-
-                <span>
-                    ₹<span id="grandTotal">
-                        0.00
-                    </span>
-                </span>
-
-            </div>
-
-
-            <!-- PAYMENT -->
-
-            <div class="payment-box">
-
-                <label>
-                    💳 Payment Mode
-                </label>
-
-                <select
-                    name="payment_mode"
-                    required
-                >
-
-                    <option value="Cash">
-                        💵 Cash
-                    </option>
-
-                    <option value="UPI">
-                        📱 UPI
-                    </option>
-
-                    <option value="Credit">
-                        📒 Credit / Udhaar
-                    </option>
-
-                </select>
-
-            </div>
-
-
-            <!-- CREATE BILL -->
-
-            <button
-                type="submit"
-                class="submit"
-            >
-
-                🧾 Create Bill
-
-            </button>
-
 
         </div>
 
@@ -630,50 +949,35 @@
     </form>
 
 
-    <a
-        href="/"
-        class="back"
-    >
-        ← Back to Dashboard
-    </a>
-
-
 </div>
-
 
 
 <script>
 
 
 /* =====================================================
-   UPDATE PRODUCT ROW
+   UPDATE ROW
 ===================================================== */
 
-function updateRow(element) {
-
-
-    const row =
-        element.closest(".product-row");
-
+function updateRow(row) {
 
     const select =
         row.querySelector(".product-select");
 
-
-    const quantity =
-        row.querySelector(".quantity");
-
-
     const unit =
         row.querySelector(".unit");
-
 
     const stock =
         row.querySelector(".stock");
 
+    const mrpBox =
+        row.querySelector(".mrp");
 
-    const total =
-        row.querySelector(".row-total");
+    const rate =
+        row.querySelector(".rate");
+
+    const discount =
+        row.querySelector(".item-discount");
 
 
     const option =
@@ -682,79 +986,150 @@ function updateRow(element) {
 
     if (!option || !option.value) {
 
-        unit.textContent = "-";
-
+        unit.value = "piece";
         stock.textContent = "-";
+        mrpBox.textContent = "-";
+        rate.value = 0;
+        discount.value = 0;
 
-        total.textContent = "0.00";
-
-        calculateTotal();
+        recalculateRowAmount(row);
 
         return;
-
     }
 
 
     const price =
-        parseFloat(
-            option.dataset.price
-        ) || 0;
+        parseFloat(option.dataset.price) || 0;
 
+    const mrpValue =
+        parseFloat(option.dataset.mrp) || 0;
 
     const productUnit =
         option.dataset.unit || "piece";
 
-
     const availableStock =
-        parseFloat(
-            option.dataset.stock
-        ) || 0;
+        parseFloat(option.dataset.stock) || 0;
 
 
-    unit.textContent =
+    unit.value =
         productUnit;
 
-
     stock.textContent =
-        availableStock;
+        formatNumber(availableStock);
+
+    mrpBox.textContent =
+        mrpValue > 0 ? "₹" + mrpValue.toFixed(2) : "-";
+
+    rate.value =
+        price.toFixed(2);
+
+    discount.value = 0;
 
 
-    let qty =
-        parseFloat(
-            quantity.value
-        ) || 0;
+    recalculateRowAmount(row);
+
+}
 
 
-    /* STOCK CHECK */
+/* =====================================================
+   RECALCULATE ROW AMOUNT
+   Amount = Rate x Quantity x (1 - Discount% / 100)
+   Quantity, Rate ya Discount% mein se koi bhi badle to
+   Amount automatically update hota hai. Amount field khud
+   bhi editable hai — manually badalne par wo apni value
+   rakhta hai jab tak Qty/Rate/Discount dobara na badlein.
+===================================================== */
 
-    if (qty > availableStock) {
+function recalculateRowAmount(row) {
 
-        alert(
-            "Available stock: " +
-            availableStock
-        );
+    const select =
+        row.querySelector(".product-select");
 
-        quantity.value =
-            availableStock;
+    const quantity =
+        row.querySelector(".quantity");
 
-        qty =
-            availableStock;
+    const stock =
+        row.querySelector(".stock");
+
+    const rate =
+        row.querySelector(".rate");
+
+    const discount =
+        row.querySelector(".item-discount");
+
+    const amountInput =
+        row.querySelector(".row-amount-input");
+
+
+    const option =
+        select.options[select.selectedIndex];
+
+    if (option && option.value) {
+
+        const availableStock =
+            parseFloat(option.dataset.stock) || 0;
+
+        let qty =
+            parseFloat(quantity.value) || 0;
+
+        if (qty > availableStock) {
+
+            quantity.value = availableStock;
+
+            qty = availableStock;
+
+            showMessage(
+                "Only " +
+                formatNumber(availableStock) +
+                " stock is available."
+            );
+
+        }
 
     }
 
+    const qtyValue =
+        parseFloat(quantity.value) || 0;
+
+    const rateValue =
+        parseFloat(rate.value) || 0;
+
+    let discountValue =
+        parseFloat(discount.value) || 0;
+
+    if (discountValue < 0) {
+        discountValue = 0;
+        discount.value = 0;
+    }
+
+    if (discountValue > 100) {
+        discountValue = 100;
+        discount.value = 100;
+    }
 
     const amount =
-        price * qty;
+        rateValue * qtyValue * (1 - discountValue / 100);
 
-
-    total.textContent =
+    amountInput.value =
         amount.toFixed(2);
-
 
     calculateTotal();
 
 }
 
+
+/* =====================================================
+   FORMAT NUMBER
+===================================================== */
+
+function formatNumber(number) {
+
+    return Number(number)
+        .toLocaleString("en-IN", {
+            maximumFractionDigits: 3
+        });
+
+}
 
 
 /* =====================================================
@@ -763,39 +1138,52 @@ function updateRow(element) {
 
 function calculateTotal() {
 
-
     let subtotal = 0;
 
 
     document
-        .querySelectorAll(".row-total")
+        .querySelectorAll(".row-amount-input")
         .forEach(function(element) {
 
             subtotal +=
                 parseFloat(
-                    element.textContent
+                    element.value
                 ) || 0;
 
         });
 
 
-    const discount =
+    let discount =
         parseFloat(
-            document.getElementById(
-                "discount"
-            ).value
+            document.getElementById("discount").value
         ) || 0;
 
 
-    let total =
-        subtotal - discount;
+    if (discount < 0) {
 
+        discount = 0;
 
-    if (total < 0) {
-
-        total = 0;
+        document.getElementById(
+            "discount"
+        ).value = 0;
 
     }
+
+
+    if (discount > subtotal) {
+
+        discount = subtotal;
+
+        document.getElementById(
+            "discount"
+        ).value =
+            subtotal.toFixed(2);
+
+    }
+
+
+    const total =
+        subtotal - discount;
 
 
     document.getElementById(
@@ -809,8 +1197,83 @@ function calculateTotal() {
     ).textContent =
         total.toFixed(2);
 
+    updateChangeNote();
+
 }
 
+
+/* =====================================================
+   AMOUNT RECEIVED / CHANGE CALCULATOR
+   Jaise hi "Customer ne kitna diya" bhara jaata hai, ye
+   automatically calculate karta hai ki kitna wapas karna
+   hai (agar zyada diya) ya kitna aur lena hai (agar kam
+   diya, jaise baaki UPI se).
+===================================================== */
+
+function updateChangeNote() {
+
+    const note = document.getElementById("changeNote");
+
+    const total =
+        parseFloat(
+            document.getElementById("grandTotal").textContent
+        ) || 0;
+
+    const receivedInput =
+        document.getElementById("amountReceived");
+
+    const receivedValue = receivedInput.value.trim();
+
+    if (receivedValue === "") {
+        note.style.display = "none";
+        return;
+    }
+
+    const received =
+        parseFloat(receivedValue) || 0;
+
+    const diff = received - total;
+
+    note.style.display = "block";
+
+    if (diff > 0.004) {
+
+        note.style.background = "#d1e7dd";
+        note.style.color = "#0f5132";
+
+        note.textContent =
+            "💵 Customer ko wapas karo: ₹" +
+            diff.toFixed(2);
+
+    } else if (diff < -0.004) {
+
+        note.style.background = "#fff3cd";
+        note.style.color = "#664d03";
+
+        note.textContent =
+            "⚠️ Aur lene hain (jaise UPI se): ₹" +
+            Math.abs(diff).toFixed(2);
+
+    } else {
+
+        note.style.background = "#e2e3e5";
+        note.style.color = "#41464b";
+
+        note.textContent =
+            "✅ Poora payment mil gaya, change nahi dena.";
+
+    }
+
+}
+
+document
+    .getElementById(
+        "amountReceived"
+    )
+    .addEventListener(
+        "input",
+        updateChangeNote
+    );
 
 
 /* =====================================================
@@ -818,7 +1281,6 @@ function calculateTotal() {
 ===================================================== */
 
 function addProductRow() {
-
 
     const container =
         document.getElementById(
@@ -836,32 +1298,55 @@ function addProductRow() {
         firstRow.cloneNode(true);
 
 
-    newRow
-        .querySelector(".product-select")
-        .value = "";
+    const select =
+        newRow.querySelector(
+            ".product-select"
+        );
+
+    const quantity =
+        newRow.querySelector(
+            ".quantity"
+        );
 
 
-    newRow
-        .querySelector(".quantity")
-        .value = "1";
+    select.value = "";
+
+    quantity.value = "1";
 
 
-    newRow
-        .querySelector(".unit")
-        .textContent = "-";
+    newRow.querySelector(
+        ".unit"
+    ).value = "piece";
 
 
-    newRow
-        .querySelector(".stock")
-        .textContent = "-";
+    newRow.querySelector(
+        ".stock"
+    ).textContent = "-";
 
 
-    newRow
-        .querySelector(".row-total")
-        .textContent = "0.00";
+    newRow.querySelector(
+        ".mrp"
+    ).textContent = "-";
+
+    newRow.querySelector(
+        ".rate"
+    ).value = "0";
+
+    newRow.querySelector(
+        ".item-discount"
+    ).value = "0";
+
+    newRow.querySelector(
+        ".row-amount-input"
+    ).value = "0.00";
 
 
     container.appendChild(
+        newRow
+    );
+
+
+    attachRowEvents(
         newRow
     );
 
@@ -871,13 +1356,11 @@ function addProductRow() {
 }
 
 
-
 /* =====================================================
-   REMOVE PRODUCT
+   REMOVE ROW
 ===================================================== */
 
 function removeRow(button) {
-
 
     const rows =
         document.querySelectorAll(
@@ -887,12 +1370,11 @@ function removeRow(button) {
 
     if (rows.length === 1) {
 
-        alert(
-            "At least one product is required."
+        showMessage(
+            "At least one product row is required."
         );
 
         return;
-
     }
 
 
@@ -906,13 +1388,11 @@ function removeRow(button) {
 }
 
 
-
 /* =====================================================
-   PRODUCT SEARCH
+   SEARCH PRODUCT
 ===================================================== */
 
 function searchProducts() {
-
 
     const search =
         document.getElementById(
@@ -922,57 +1402,445 @@ function searchProducts() {
         .trim();
 
 
-    const selects =
-        document.querySelectorAll(
+    document
+        .querySelectorAll(
             ".product-select"
-        );
+        )
+        .forEach(function(select) {
+
+            const options =
+                select.querySelectorAll(
+                    "option"
+                );
 
 
-    selects.forEach(function(select) {
+            options.forEach(function(option) {
+
+                if (!option.value) {
+
+                    option.hidden = false;
+
+                    return;
+                }
 
 
-        const options =
-            select.querySelectorAll(
-                "option"
-            );
+                const name =
+                    option.dataset.name || "";
 
 
-        options.forEach(function(option) {
+                option.hidden =
+                    search !== "" &&
+                    !name.includes(search);
 
-
-            if (!option.value) {
-
-                option.hidden = false;
-
-                return;
-
-            }
-
-
-            const name =
-                option.dataset.name || "";
-
-
-            if (
-                search === "" ||
-                name.includes(search)
-            ) {
-
-                option.hidden = false;
-
-            } else {
-
-                option.hidden = true;
-
-            }
+            });
 
         });
 
+}
 
-    });
+
+/* =====================================================
+   ATTACH EVENTS
+===================================================== */
+
+function attachRowEvents(row) {
+
+    const select =
+        row.querySelector(
+            ".product-select"
+        );
+
+    const quantity =
+        row.querySelector(
+            ".quantity"
+        );
+
+    const rate =
+        row.querySelector(
+            ".rate"
+        );
+
+    const itemDiscount =
+        row.querySelector(
+            ".item-discount"
+        );
+
+    const amountInput =
+        row.querySelector(
+            ".row-amount-input"
+        );
+
+    const remove =
+        row.querySelector(
+            ".remove"
+        );
+
+
+    select.addEventListener(
+        "change",
+        function() {
+
+            updateRow(row);
+
+        }
+    );
+
+
+    quantity.addEventListener(
+        "input",
+        function() {
+
+            recalculateRowAmount(row);
+
+        }
+    );
+
+
+    rate.addEventListener(
+        "input",
+        function() {
+
+            recalculateRowAmount(row);
+
+        }
+    );
+
+
+    itemDiscount.addEventListener(
+        "input",
+        function() {
+
+            recalculateRowAmount(row);
+
+        }
+    );
+
+
+    amountInput.addEventListener(
+        "input",
+        function() {
+
+            calculateTotal();
+
+        }
+    );
+
+
+    remove.addEventListener(
+        "click",
+        function() {
+
+            removeRow(remove);
+
+        }
+    );
 
 }
 
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+function showMessage(message) {
+
+    alert(message);
+
+}
+
+
+/* =====================================================
+   BARCODE SCANNER SUPPORT
+   Barcode scanner ek keyboard ki tarah kaam karta hai —
+   scan karte hi poora code type ho jaata hai aur ant mein
+   Enter (keyboard se ya scanner khud se) chal jaata hai.
+   Jaise hi Enter dabta hai, hum us barcode wale product ko
+   dhoondh kar bill mein automatically add kar dete hain.
+===================================================== */
+
+const barcodeMap = {};
+
+document
+    .querySelectorAll(".product-select option[data-barcode]")
+    .forEach(function (option) {
+
+        const code = option.dataset.barcode;
+
+        if (code) {
+            barcodeMap[code] = option;
+        }
+
+    });
+
+
+function findEmptyOrMatchingRow(productId) {
+
+    const rows =
+        document.querySelectorAll(".product-row");
+
+    let matchingRow = null;
+
+    let emptyRow = null;
+
+    rows.forEach(function (row) {
+
+        const select =
+            row.querySelector(".product-select");
+
+        if (select.value === productId) {
+            matchingRow = row;
+        } else if (select.value === "" && !emptyRow) {
+            emptyRow = row;
+        }
+
+    });
+
+    return { matchingRow: matchingRow, emptyRow: emptyRow };
+
+}
+
+
+function handleBarcodeScan() {
+
+    const input =
+        document.getElementById("barcodeInput");
+
+    const barcode = input.value.trim();
+
+    input.value = "";
+
+    if (!barcode) {
+        return;
+    }
+
+    const matchedOption = barcodeMap[barcode];
+
+    if (!matchedOption) {
+
+        showMessage(
+            "❌ Is barcode (" + barcode + ") ka koi product nahi mila."
+        );
+
+        input.focus();
+
+        return;
+
+    }
+
+    const productId = matchedOption.value;
+
+    const found = findEmptyOrMatchingRow(productId);
+
+    if (found.matchingRow) {
+
+        const qtyInput =
+            found.matchingRow.querySelector(".quantity");
+
+        qtyInput.value =
+            (parseFloat(qtyInput.value) || 0) + 1;
+
+        qtyInput.dispatchEvent(new Event("input"));
+
+        input.focus();
+
+        return;
+
+    }
+
+    let targetRow = found.emptyRow;
+
+    if (!targetRow) {
+
+        addProductRow();
+
+        const allRows =
+            document.querySelectorAll(".product-row");
+
+        targetRow = allRows[allRows.length - 1];
+
+    }
+
+    const select =
+        targetRow.querySelector(".product-select");
+
+    select.value = productId;
+
+    select.dispatchEvent(new Event("change"));
+
+    input.focus();
+
+}
+
+document
+    .getElementById("barcodeInput")
+    .addEventListener("keydown", function (event) {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            handleBarcodeScan();
+
+        }
+
+    });
+
+
+/* =====================================================
+   SEARCH EVENT
+===================================================== */
+
+document
+    .getElementById(
+        "productSearch"
+    )
+    .addEventListener(
+        "input",
+        searchProducts
+    );
+
+
+/* =====================================================
+   DISCOUNT EVENT
+===================================================== */
+
+document
+    .getElementById(
+        "discount"
+    )
+    .addEventListener(
+        "input",
+        calculateTotal
+    );
+
+
+/* =====================================================
+   ADD PRODUCT BUTTON EVENT
+===================================================== */
+
+document
+    .getElementById(
+        "addProductBtn"
+    )
+    .addEventListener(
+        "click",
+        addProductRow
+    );
+
+
+/* =====================================================
+   CUSTOMER LOOKUP BY MOBILE NUMBER
+   Jaise hi valid mobile number type hota hai, agar wo
+   customer pehle se database mein hai to uska naam aur
+   address automatically bhar diya jaata hai. Naya customer
+   hone par fields khali/editable rehte hain taaki manually
+   bhare ja saken.
+===================================================== */
+
+let customerLookupTimer = null;
+
+function showCustomerLookupNote(message, type) {
+
+    const note = document.getElementById("customerLookupNote");
+
+    if (!message) {
+        note.style.display = "none";
+        return;
+    }
+
+    note.textContent = message;
+    note.style.display = "block";
+
+    if (type === "found") {
+        note.style.background = "#d1e7dd";
+        note.style.color = "#0f5132";
+    } else {
+        note.style.background = "#fff3cd";
+        note.style.color = "#664d03";
+    }
+
+}
+
+function lookupCustomerByMobile() {
+
+    const mobileInput = document.getElementById("customerMobile");
+    const nameInput = document.getElementById("customerName");
+    const addressInput = document.getElementById("customerAddress");
+
+    const mobile = mobileInput.value.trim();
+
+    if (mobile.length < 10) {
+        showCustomerLookupNote("", "");
+        return;
+    }
+
+    fetch(
+        "{{ url_for('api_customer_lookup') }}?mobile=" +
+        encodeURIComponent(mobile)
+    )
+        .then(function (response) {
+            return response.json();
+        })
+        .then(function (data) {
+
+            if (data.found) {
+
+                nameInput.value = data.name;
+                addressInput.value = data.address;
+
+                showCustomerLookupNote(
+                    "✅ Purana customer mil gaya — details automatically bhar di gayi hain.",
+                    "found"
+                );
+
+            } else {
+
+                showCustomerLookupNote(
+                    "🆕 Naya customer — naam aur address (agar chahiye) manually bharein.",
+                    "new"
+                );
+
+            }
+
+        })
+        .catch(function () {
+            showCustomerLookupNote("", "");
+        });
+
+}
+
+document
+    .getElementById(
+        "customerMobile"
+    )
+    .addEventListener(
+        "input",
+        function () {
+
+            clearTimeout(customerLookupTimer);
+
+            customerLookupTimer = setTimeout(
+                lookupCustomerByMobile,
+                400
+            );
+
+        }
+    );
+
+
+/* =====================================================
+   FIRST ROW EVENTS
+===================================================== */
+
+document
+    .querySelectorAll(
+        ".product-row"
+    )
+    .forEach(function(row) {
+
+        attachRowEvents(row);
+
+    });
 
 
 /* =====================================================
@@ -980,11 +1848,12 @@ function searchProducts() {
 ===================================================== */
 
 document
-    .getElementById("billForm")
+    .getElementById(
+        "billForm"
+    )
     .addEventListener(
         "submit",
         function(event) {
-
 
             const rows =
                 document.querySelectorAll(
@@ -992,8 +1861,7 @@ document
                 );
 
 
-            let validProduct =
-                false;
+            let validProduct = false;
 
 
             for (
@@ -1002,70 +1870,75 @@ document
                 i++
             ) {
 
+                const row =
+                    rows[i];
+
 
                 const select =
-                    rows[i].querySelector(
+                    row.querySelector(
                         ".product-select"
                     );
 
 
                 const quantity =
-                    rows[i].querySelector(
+                    row.querySelector(
                         ".quantity"
                     );
 
 
-                if (select.value) {
-
-                    validProduct = true;
-
-
-                    const option =
-                        select.options[
-                            select.selectedIndex
-                        ];
+                if (!select.value) {
+                    continue;
+                }
 
 
-                    const stock =
-                        parseFloat(
-                            option.dataset.stock
-                        ) || 0;
+                validProduct = true;
 
 
-                    const qty =
-                        parseFloat(
-                            quantity.value
-                        ) || 0;
+                const option =
+                    select.options[
+                        select.selectedIndex
+                    ];
 
 
-                    if (qty <= 0) {
-
-                        event.preventDefault();
-
-                        alert(
-                            "Quantity must be greater than 0."
-                        );
-
-                        return;
-
-                    }
+                const stock =
+                    parseFloat(
+                        option.dataset.stock
+                    ) || 0;
 
 
-                    if (qty > stock) {
+                const qty =
+                    parseFloat(
+                        quantity.value
+                    ) || 0;
 
-                        event.preventDefault();
 
-                        alert(
-                            "Stock available for " +
-                            option.text +
-                            " is only " +
-                            stock
-                        );
+                if (qty <= 0) {
 
-                        return;
+                    event.preventDefault();
 
-                    }
+                    alert(
+                        "Quantity must be greater than 0."
+                    );
 
+                    quantity.focus();
+
+                    return;
+                }
+
+
+                if (qty > stock) {
+
+                    event.preventDefault();
+
+                    alert(
+                        option.text.trim() +
+                        "\nAvailable stock: " +
+                        formatNumber(stock)
+                    );
+
+                    quantity.focus();
+
+                    return;
                 }
 
             }
@@ -1084,11 +1957,48 @@ document
             }
 
 
-            /* DISABLE BUTTON AFTER SUBMIT */
+            const customerName =
+                document
+                    .getElementById(
+                        "customerName"
+                    )
+                    .value
+                    .trim();
+
+
+            const paymentMode =
+                document
+                    .getElementById(
+                        "paymentMode"
+                    )
+                    .value;
+
+
+            if (
+                paymentMode === "Credit" &&
+                customerName === ""
+            ) {
+
+                event.preventDefault();
+
+                alert(
+                    "For Credit / Udhaar bill, please enter customer name."
+                );
+
+                document
+                    .getElementById(
+                        "customerName"
+                    )
+                    .focus();
+
+                return;
+
+            }
+
 
             const button =
-                document.querySelector(
-                    ".submit"
+                document.getElementById(
+                    "createBillBtn"
                 );
 
 
@@ -1101,13 +2011,11 @@ document
     );
 
 
-
 /* =====================================================
-   INITIAL CALCULATION
+   INITIAL TOTAL
 ===================================================== */
 
 calculateTotal();
-
 
 </script>
 

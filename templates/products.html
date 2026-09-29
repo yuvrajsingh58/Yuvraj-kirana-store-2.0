@@ -2,118 +2,344 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
-    <title>Products - Kirana Shop</title>
+    <title>Products - Fast Billing</title>
 
     <style>
 
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
             margin: 0;
             padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
         }
 
         .container {
-            max-width: 1200px;
+            max-width: 1250px;
             margin: auto;
         }
 
-        h1 {
-            text-align: center;
+        .header {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
             margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+
+        h2 {
+            margin-top: 0;
+        }
+
+        .subtitle {
+            margin-top: 7px;
+            color: #666;
         }
 
         .top-buttons {
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 14px;
+            border-radius: 7px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-primary {
+            background: #007bff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+        }
+
+        .btn-edit {
+            background: #ffc107;
+            color: #212529;
+        }
+
+        .btn-edit:hover {
+            background: #e0a800;
+        }
+
+        .btn-delete {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #b02a37;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 13px;
+            border: 2px solid #007bff;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-box:focus {
+            border-color: #0056b3;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
             margin-bottom: 20px;
         }
 
-        .button {
-            display: inline-block;
-            padding: 11px 16px;
-            background: #007bff;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-        }
-
-        .green {
-            background: green;
-        }
-
-        .dark {
-            background: #333;
-        }
-
-        .section {
+        .stat {
             background: white;
-            padding: 20px;
+            padding: 18px;
             border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+
+        .stat-title {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 7px;
+        }
+
+        .stat-value {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
             overflow-x: auto;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 900px;
-        }
-
-        th,
-        td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: center;
+            min-width: 950px;
         }
 
         th {
-            background: #333;
+            background: #212529;
             color: white;
+            padding: 13px 10px;
+            text-align: left;
+            white-space: nowrap;
         }
 
-        tr:nth-child(even) {
-            background: #f8f8f8;
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #e5e5e5;
+            vertical-align: middle;
         }
 
-        .edit {
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .price {
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .stock {
+            font-weight: bold;
+        }
+
+        .stock-zero {
+            color: #dc3545;
+        }
+
+        .stock-low {
+            color: #fd7e14;
+        }
+
+        .stock-ok {
+            color: #198754;
+        }
+
+        .unit {
+            color: #555;
+        }
+
+        .category {
+            color: #555;
+        }
+
+        .barcode {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .actions {
+            display: flex;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+
+        .actions .btn {
+            padding: 8px 11px;
+            font-size: 13px;
+        }
+
+        .delete-form {
+            margin: 0;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 40px 20px;
+            color: #777;
+        }
+
+        .empty-icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .flash-container {
+            margin-bottom: 20px;
+        }
+
+        .flash {
+            padding: 13px 16px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .flash-success {
+            background: #d1e7dd;
+            color: #0f5132;
+            border: 1px solid #badbcc;
+        }
+
+        .flash-error {
+            background: #f8d7da;
+            color: #842029;
+            border: 1px solid #f5c2c7;
+        }
+
+        .flash-message {
+            background: #cff4fc;
+            color: #055160;
+            border: 1px solid #b6effb;
+        }
+
+        .product-name {
+            font-weight: bold;
+        }
+
+        .stock-badge {
             display: inline-block;
-            background: #007bff;
-            color: white;
-            padding: 7px 10px;
-            text-decoration: none;
-            border-radius: 4px;
-            margin: 2px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 13px;
         }
 
-        .delete {
-            background: red;
-            color: white;
-            padding: 7px 10px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            margin: 2px;
+        .badge-zero {
+            background: #f8d7da;
+            color: #842029;
         }
 
-        .low {
-            color: red;
-            font-weight: bold;
+        .badge-low {
+            background: #fff3cd;
+            color: #664d03;
         }
 
-        .good {
-            color: green;
-            font-weight: bold;
+        .badge-ok {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .no-result {
+            display: none;
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 10px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 23px;
+            }
+
+            .header {
+                padding: 15px;
+            }
+
+            .card {
+                padding: 15px;
+            }
+
+            .top-buttons {
+                width: 100%;
+            }
+
+            .top-buttons .btn {
+                flex: 1;
+                text-align: center;
+            }
         }
 
     </style>
-
 </head>
 
 
@@ -121,188 +347,583 @@
 
 <div class="container">
 
-    <h1>
-        📦 Product Management
-    </h1>
+
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <div class="header-top">
+
+            <div>
+
+                <h1>
+                    📦 Products Management
+                </h1>
+
+                <div class="subtitle">
+                    Manage products, prices, stock and barcode
+                </div>
+
+            </div>
 
 
-    <!-- BUTTONS -->
+            <div class="top-buttons">
 
-    <div class="top-buttons">
+                <a href="/" class="btn btn-secondary">
+                    ← Dashboard
+                </a>
 
-        <a href="/"
-           class="button dark">
-            🏠 Dashboard
-        </a>
+                <a href="/add-product" class="btn btn-primary">
+                    ➕ Add Product
+                </a>
 
-        <a href="/add-product"
-           class="button green">
-            ➕ Add Product
-        </a>
+            </div>
 
-        <a href="/billing"
-           class="button">
-            🧾 New Bill
-        </a>
-
-        <a href="/stock"
-           class="button">
-            📦 Stock Management
-        </a>
+        </div>
 
     </div>
 
 
-    <!-- PRODUCTS TABLE -->
+    <!-- FLASH MESSAGES -->
 
-    <div class="section">
+    <div class="flash-container">
 
-        <h2>
-            All Products
-        </h2>
+        {% with messages = get_flashed_messages(with_categories=true) %}
 
+            {% if messages %}
 
-        <table>
+                {% for category, message in messages %}
 
-            <thead>
-
-                <tr>
-
-                    <th>ID</th>
-
-                    <th>Product Name</th>
-
-                    <th>Category</th>
-
-                    <th>Unit</th>
-
-                    <th>Stock</th>
-
-                    <th>Purchase Price</th>
-
-                    <th>Selling Price</th>
-
-                    <th>Barcode</th>
-
-                    <th>Action</th>
-
-                </tr>
-
-            </thead>
-
-
-            <tbody>
-
-                {% for product in products %}
-
-                <tr>
-
-                    <td>
-                        {{ product.id }}
-                    </td>
-
-
-                    <td>
-                        {{ product.name }}
-                    </td>
-
-
-                    <td>
-                        {{ product.category or '-' }}
-                    </td>
-
-
-                    <td>
-                        {{ product.unit }}
-                    </td>
-
-
-                    <td>
-
-                        {% if product.stock <= 5 %}
-
-                        <span class="low">
-                            {{ product.stock }}
-                        </span>
-
+                    <div class="
+                        flash
+                        {% if category == 'success' %}
+                            flash-success
+                        {% elif category == 'error' %}
+                            flash-error
                         {% else %}
-
-                        <span class="good">
-                            {{ product.stock }}
-                        </span>
-
+                            flash-message
                         {% endif %}
+                    ">
 
-                    </td>
+                        {{ message }}
 
-
-                    <td>
-                        ₹{{ "%.2f"|format(product.purchase_price or 0) }}
-                    </td>
-
-
-                    <td>
-                        ₹{{ "%.2f"|format(product.selling_price or 0) }}
-                    </td>
-
-
-                    <td>
-                        {{ product.barcode or '-' }}
-                    </td>
-
-
-                    <td>
-
-                        <a
-                            href="/edit-product/{{ product.id }}"
-                            class="edit"
-                        >
-                            ✏️ Edit
-                        </a>
-
-
-                        <form
-                            action="/delete-product/{{ product.id }}"
-                            method="POST"
-                            style="display:inline;"
-                            onsubmit="return confirm('क्या आप इस product को delete करना चाहते हैं?');"
-                        >
-
-                            <button
-                                type="submit"
-                                class="delete"
-                            >
-                                🗑️ Delete
-                            </button>
-
-                        </form>
-
-                    </td>
-
-                </tr>
-
-
-                {% else %}
-
-                <tr>
-
-                    <td colspan="9">
-
-                        📭 अभी कोई product नहीं है।
-
-                    </td>
-
-                </tr>
+                    </div>
 
                 {% endfor %}
 
-            </tbody>
+            {% endif %}
 
-        </table>
+        {% endwith %}
+
+    </div>
+
+
+    <!-- STATISTICS -->
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <div class="stat-title">
+                Total Products
+            </div>
+
+            <div class="stat-value" id="totalProducts">
+                {{ products|length }}
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-title">
+                Total Stock
+            </div>
+
+            <div class="stat-value" id="totalStock">
+                0
+            </div>
+
+        </div>
+
+
+        <div class="stat">
+
+            <div class="stat-title">
+                Low / Out of Stock
+            </div>
+
+            <div class="stat-value" id="lowStock">
+                0
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="card">
+
+        <input
+            type="text"
+            id="productSearch"
+            class="search-box"
+            placeholder="🔍 Search product by name, category or barcode..."
+            autocomplete="off"
+        >
+
+    </div>
+
+
+    <!-- PRODUCTS -->
+
+    <div class="card">
+
+        <div class="table-wrapper">
+
+            <table id="productsTable">
+
+                <thead>
+
+                    <tr>
+
+                        <th>#</th>
+
+                        <th>Product</th>
+
+                        <th>Category</th>
+
+                        <th>Unit</th>
+
+                        <th>Purchase Price</th>
+
+                        <th>Selling Price</th>
+
+                        <th>Stock</th>
+
+                        <th>Barcode</th>
+
+                        <th>Actions</th>
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% if products %}
+
+                        {% for product in products %}
+
+                            {% set stock_value = product['stock'] or 0 %}
+
+                            <tr class="product-row">
+
+                                <!-- ID -->
+
+                                <td>
+                                    {{ product['id'] }}
+                                </td>
+
+
+                                <!-- PRODUCT -->
+
+                                <td>
+
+                                    <div class="product-name">
+                                        {{ product['name'] }}
+                                    </div>
+
+                                    {% if product['brand'] %}
+                                        <div style="font-size:12px; color:#777; margin-top:2px;">
+                                            🏭 {{ product['brand'] }}
+                                        </div>
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- CATEGORY -->
+
+                                <td class="category">
+
+                                    {% if product['category'] %}
+                                        {{ product['category'] }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- UNIT -->
+
+                                <td class="unit">
+
+                                    {{ product['unit'] or 'piece' }}
+
+                                </td>
+
+
+                                <!-- PURCHASE PRICE -->
+
+                                <td class="price">
+
+                                    ₹{{ "%.2f"|format(
+                                        product['purchase_price'] or 0
+                                    ) }}
+
+                                </td>
+
+
+                                <!-- SELLING PRICE -->
+
+                                <td class="price">
+
+                                    ₹{{ "%.2f"|format(
+                                        product['selling_price'] or 0
+                                    ) }}
+
+                                </td>
+
+
+                                <!-- STOCK -->
+
+                                <td>
+
+                                    {% if stock_value <= 0 %}
+
+                                        <span class="stock-badge badge-zero">
+                                            {{ "%.3f"|format(stock_value) }}
+                                        </span>
+
+                                    {% elif stock_value <= 5 %}
+
+                                        <span class="stock-badge badge-low">
+                                            {{ "%.3f"|format(stock_value) }}
+                                        </span>
+
+                                    {% else %}
+
+                                        <span class="stock-badge badge-ok">
+                                            {{ "%.3f"|format(stock_value) }}
+                                        </span>
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- BARCODE -->
+
+                                <td class="barcode">
+
+                                    {% if product['barcode'] %}
+                                        {{ product['barcode'] }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+
+                                </td>
+
+
+                                <!-- ACTIONS -->
+
+                                <td>
+
+                                    <div class="actions">
+
+                                        <a
+                                            href="{{ url_for(
+                                                'edit_product',
+                                                id=product['id']
+                                            ) }}"
+                                            class="btn btn-edit"
+                                        >
+                                            ✏️ Edit
+                                        </a>
+
+
+                                        <form
+                                            method="POST"
+                                            action="{{ url_for(
+                                                'delete_product_new',
+                                                id=product['id']
+                                            ) }}"
+                                            class="delete-form"
+                                            onsubmit="return confirmDelete();"
+                                        >
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
+                                            <button
+                                                type="submit"
+                                                class="btn btn-delete"
+                                            >
+                                                🗑️ Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td
+                                colspan="9"
+                                class="empty"
+                            >
+
+                                <div class="empty-icon">
+                                    📦
+                                </div>
+
+                                <strong>
+                                    No Products Found
+                                </strong>
+
+                                <br><br>
+
+                                <span>
+                                    Add your first product to start billing.
+                                </span>
+
+                                <br><br>
+
+                                <a
+                                    href="/add-product"
+                                    class="btn btn-primary"
+                                >
+                                    ➕ Add Product
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+
+            <!-- NO SEARCH RESULT -->
+
+            <div
+                id="noResult"
+                class="no-result"
+            >
+                🔍 No matching product found.
+            </div>
+
+        </div>
 
     </div>
 
 </div>
+
+
+<script>
+
+/* =====================================================
+   SEARCH PRODUCTS
+===================================================== */
+
+const searchInput =
+    document.getElementById("productSearch");
+
+const noResult =
+    document.getElementById("noResult");
+
+
+searchInput.addEventListener(
+    "input",
+    function () {
+
+        const search =
+            this.value
+                .toLowerCase()
+                .trim();
+
+        const rows =
+            document.querySelectorAll(
+                "#productsTable tbody .product-row"
+            );
+
+        let visibleRows = 0;
+
+
+        rows.forEach(function (row) {
+
+            const text =
+                row.textContent
+                    .toLowerCase();
+
+            if (
+                search === "" ||
+                text.includes(search)
+            ) {
+
+                row.style.display = "";
+                visibleRows++;
+
+            } else {
+
+                row.style.display = "none";
+
+            }
+
+        });
+
+
+        if (
+            rows.length > 0 &&
+            visibleRows === 0
+        ) {
+
+            noResult.style.display = "block";
+
+        } else {
+
+            noResult.style.display = "none";
+
+        }
+
+    }
+);
+
+
+/* =====================================================
+   DELETE CONFIRMATION
+===================================================== */
+
+function confirmDelete() {
+
+    return confirm(
+        "Are you sure you want to delete this product?\n\n" +
+        "If this product has already been used in a bill, " +
+        "it will not be deleted."
+    );
+
+}
+
+
+/* =====================================================
+   CALCULATE STATISTICS
+===================================================== */
+
+function calculateStatistics() {
+
+    const rows =
+        document.querySelectorAll(
+            "#productsTable tbody .product-row"
+        );
+
+
+    let totalStock = 0;
+
+    let lowStock = 0;
+
+
+    rows.forEach(function (row) {
+
+        const cells =
+            row.querySelectorAll("td");
+
+
+        if (cells.length < 7) {
+            return;
+        }
+
+
+        /* Stock is column 7 */
+
+        const stockText =
+            cells[6]
+                .textContent
+                .trim();
+
+
+        const stock =
+            parseFloat(stockText) || 0;
+
+
+        totalStock += stock;
+
+
+        if (stock <= 5) {
+            lowStock++;
+        }
+
+    });
+
+
+    document.getElementById(
+        "totalStock"
+    ).textContent =
+        formatNumber(totalStock);
+
+
+    document.getElementById(
+        "lowStock"
+    ).textContent =
+        lowStock;
+
+}
+
+
+/* =====================================================
+   NUMBER FORMAT
+===================================================== */
+
+function formatNumber(number) {
+
+    if (!Number.isFinite(number)) {
+        return "0";
+    }
+
+
+    if (Number.isInteger(number)) {
+        return number.toString();
+    }
+
+
+    return number
+        .toFixed(3)
+        .replace(/\.?0+$/, "");
+
+}
+
+
+/* =====================================================
+   PAGE LOAD
+===================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        calculateStatistics();
+
+    }
+);
+
+</script>
+
 
 </body>
 

@@ -5,128 +5,496 @@
 
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <title>Customers - Kirana Shop</title>
+    <title>Customers - Fast Billing</title>
+
 
     <style>
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #f4f6f8;
-            margin: 0;
-            padding: 20px;
-        }
-
-        .container {
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        h1 {
-            text-align: center;
-            margin-bottom: 20px;
-        }
-
-        .buttons {
-            display: flex;
-            gap: 10px;
-            flex-wrap: wrap;
-            margin-bottom: 20px;
-        }
-
-        .button {
-            display: inline-block;
-            padding: 11px 16px;
-            background: #007bff;
-            color: white;
-            text-decoration: none;
-            border-radius: 6px;
-        }
-
-        .green {
-            background: green;
-        }
-
-        .dark {
-            background: #333;
-        }
-
-        .section {
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            margin-bottom: 20px;
-            overflow-x: auto;
-        }
-
-        .form-grid {
-            display: grid;
-            grid-template-columns:
-                repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-        }
-
-        input {
-            width: 100%;
-            padding: 10px;
+        * {
             box-sizing: border-box;
         }
 
-        .add-button {
-            padding: 10px;
-            background: green;
-            color: white;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
+
+        body {
+            margin: 0;
+            padding: 20px;
+
+            font-family: Arial, sans-serif;
+
+            background: #f4f6f8;
+
+            color: #222;
         }
+
+
+        .container {
+            max-width: 1200px;
+
+            margin: auto;
+        }
+
+
+        /* HEADER */
+
+        .header {
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            margin-bottom: 20px;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .header h1 {
+            margin: 0;
+
+            font-size: 28px;
+        }
+
+
+        .header-buttons {
+            display: flex;
+
+            gap: 10px;
+
+            flex-wrap: wrap;
+        }
+
+
+        .btn {
+            display: inline-block;
+
+            padding: 11px 16px;
+
+            border-radius: 7px;
+
+            text-decoration: none;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            font-size: 14px;
+        }
+
+
+        .dashboard-btn {
+            background: #6c757d;
+
+            color: white;
+        }
+
+
+        .dashboard-btn:hover {
+            background: #545b62;
+        }
+
+
+        /* FLASH MESSAGE */
+
+        .messages {
+            margin-bottom: 20px;
+        }
+
+
+        .message {
+            padding: 13px 16px;
+
+            border-radius: 7px;
+
+            margin-bottom: 10px;
+
+            font-weight: bold;
+        }
+
+
+        .message.success {
+            background: #d1e7dd;
+
+            color: #0f5132;
+        }
+
+
+        .message.error {
+            background: #f8d7da;
+
+            color: #842029;
+        }
+
+
+        /* CARDS */
+
+        .card {
+            background: white;
+
+            padding: 20px;
+
+            border-radius: 12px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .card h2 {
+            margin-top: 0;
+        }
+
+
+        /* ADD CUSTOMER */
+
+        .form-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .form-group label {
+            display: block;
+
+            font-weight: bold;
+
+            margin-bottom: 6px;
+        }
+
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+
+            padding: 11px;
+
+            border: 1px solid #ccc;
+
+            border-radius: 7px;
+
+            font-size: 15px;
+
+            outline: none;
+        }
+
+
+        .form-group textarea {
+            resize: vertical;
+
+            min-height: 42px;
+        }
+
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #007bff;
+        }
+
+
+        .add-customer-btn {
+            background: #198754;
+
+            color: white;
+
+            border: none;
+
+            padding: 12px 20px;
+
+            border-radius: 7px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+
+            margin-top: 24px;
+        }
+
+
+        .add-customer-btn:hover {
+            background: #146c43;
+        }
+
+
+        /* SEARCH */
+
+        .search-box {
+            width: 100%;
+
+            padding: 13px;
+
+            border: 2px solid #007bff;
+
+            border-radius: 7px;
+
+            font-size: 16px;
+
+            margin-bottom: 15px;
+
+            outline: none;
+        }
+
+
+        /* TABLE */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
 
         table {
             width: 100%;
+
             border-collapse: collapse;
-            min-width: 800px;
+
+            min-width: 850px;
         }
 
-        th,
-        td {
-            border: 1px solid #ddd;
-            padding: 10px;
-            text-align: center;
-        }
 
         th {
-            background: #333;
+            background: #212529;
+
             color: white;
+
+            padding: 13px 10px;
+
+            text-align: left;
         }
 
-        tr:nth-child(even) {
-            background: #f8f8f8;
+
+        td {
+            padding: 12px 10px;
+
+            border-bottom: 1px solid #ddd;
         }
 
-        .details {
-            background: #007bff;
-            color: white;
-            padding: 7px 10px;
-            text-decoration: none;
-            border-radius: 4px;
+
+        tr:hover td {
+            background: #f8f9fa;
         }
+
+
+        .customer-name {
+            font-weight: bold;
+
+            color: #007bff;
+        }
+
+
+        .mobile {
+            color: #555;
+        }
+
 
         .balance {
-            color: red;
             font-weight: bold;
         }
 
-        .zero {
-            color: green;
+
+        .balance-positive {
+            color: #dc3545;
+        }
+
+
+        .balance-zero {
+            color: #198754;
+        }
+
+
+        /* ACTION BUTTON */
+
+        .view-btn {
+            display: inline-block;
+
+            background: #007bff;
+
+            color: white;
+
+            text-decoration: none;
+
+            padding: 7px 12px;
+
+            border-radius: 5px;
+
+            font-size: 13px;
+
             font-weight: bold;
         }
+
+        .sort-btn {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            background: #e9ecef;
+            color: #333;
+        }
+
+        .sort-btn.active-name {
+            background: #0d6efd;
+            color: white;
+        }
+
+        .sort-btn.active-balance {
+            background: #dc3545;
+            color: white;
+        }
+
+        .edit-btn {
+            display: inline-block;
+
+            background: #ffc107;
+
+            color: #222;
+
+            text-decoration: none;
+
+            padding: 7px 12px;
+
+            border-radius: 5px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-left: 6px;
+        }
+
+        .delete-btn {
+            display: inline-block;
+
+            background: #dc3545;
+
+            color: white;
+
+            border: none;
+
+            text-decoration: none;
+
+            padding: 7px 12px;
+
+            border-radius: 5px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-left: 6px;
+
+            cursor: pointer;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        .view-btn:hover {
+            background: #0056b3;
+        }
+
+
+        /* EMPTY */
 
         .empty {
             text-align: center;
-            padding: 20px;
+
+            padding: 40px;
+
+            color: #777;
+
+            font-size: 18px;
         }
+
+
+        /* SUMMARY */
+
+        .summary {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-bottom: 20px;
+        }
+
+
+        .summary-card {
+            background: white;
+
+            padding: 18px;
+
+            border-radius: 10px;
+
+            border: 1px solid #ddd;
+        }
+
+
+        .summary-title {
+            color: #666;
+
+            font-size: 14px;
+
+            margin-bottom: 8px;
+        }
+
+
+        .summary-value {
+            font-size: 25px;
+
+            font-weight: bold;
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 800px) {
+
+            body {
+                padding: 10px;
+            }
+
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+
+            .add-customer-btn {
+                width: 100%;
+            }
+
+
+            .header h1 {
+                font-size: 23px;
+            }
+
+        }
+
 
     </style>
 
@@ -138,206 +506,460 @@
 <div class="container">
 
 
-    <h1>
-        👥 Customer Management
-    </h1>
+    <!-- HEADER -->
+
+    <div class="header">
+
+        <h1>
+            👥 Customers
+        </h1>
 
 
-    <!-- TOP BUTTONS -->
+        <div class="header-buttons">
 
-    <div class="buttons">
+            <a
+                href="/"
+                class="btn dashboard-btn"
+            >
+                ← Dashboard
+            </a>
 
-        <a href="/"
-           class="button dark">
-            🏠 Dashboard
-        </a>
-
-        <a href="/billing"
-           class="button green">
-            🧾 New Bill
-        </a>
+        </div>
 
     </div>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages =
+        get_flashed_messages(
+            with_categories=true
+        )
+    %}
+
+        {% if messages %}
+
+            <div class="messages">
+
+                {% for category, message in messages %}
+
+                    <div
+                        class="message {{ category }}"
+                    >
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+
+    <!-- SUMMARY -->
+
+    <div class="summary">
+
+
+        <div class="summary-card">
+
+            <div class="summary-title">
+                Total Customers
+            </div>
+
+            <div class="summary-value">
+
+                {{ customers|length }}
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-title">
+                Customers with Udhaar
+            </div>
+
+            <div class="summary-value">
+
+                {% set udhaar_count = 0 %}
+
+                {% for customer in customers %}
+
+                    {% if (customer['balance'] or 0) > 0 %}
+
+                        {% set udhaar_count =
+                            udhaar_count + 1
+                        %}
+
+                    {% endif %}
+
+                {% endfor %}
+
+                {{ udhaar_count }}
+
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="summary-title">
+                Total Udhaar
+            </div>
+
+            <div class="summary-value">
+
+                ₹{{
+                    "%.2f"|format(
+                        customers
+                        |sum(attribute='balance')
+                    )
+                }}
+
+            </div>
+
+        </div>
+
+
+    </div>
+
 
 
     <!-- ADD CUSTOMER -->
 
-    <div class="section">
+    <div class="card">
+
 
         <h2>
-            ➕ Add Customer
+            ➕ Add New Customer
         </h2>
 
 
         <form
-            action="/add_customer"
             method="POST"
+            action="/add_customer"
         >
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+
 
             <div class="form-grid">
 
 
-                <input
-                    type="text"
-                    name="name"
-                    placeholder="Customer Name"
-                    required
-                >
+                <div class="form-group">
+
+                    <label>
+                        Customer Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        placeholder="Enter customer name"
+                        required
+                    >
+
+                </div>
 
 
-                <input
-                    type="text"
-                    name="mobile"
-                    placeholder="Mobile Number"
-                >
+                <div class="form-group">
+
+                    <label>
+                        Mobile Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="mobile"
+                        placeholder="Enter mobile number"
+                    >
+
+                </div>
 
 
-                <input
-                    type="text"
-                    name="address"
-                    placeholder="Address"
-                >
+                <div class="form-group">
 
+                    <label>
+                        Address
+                    </label>
 
-                <button
-                    type="submit"
-                    class="add-button"
-                >
-                    ➕ Add Customer
-                </button>
+                    <input
+                        type="text"
+                        name="address"
+                        placeholder="Enter address"
+                    >
+
+                </div>
 
 
             </div>
 
+
+            <button
+                type="submit"
+                class="add-customer-btn"
+            >
+                ➕ Add Customer
+            </button>
+
+
         </form>
+
 
     </div>
 
 
+
     <!-- CUSTOMER LIST -->
 
-    <div class="section">
+    <div class="card">
+
 
         <h2>
-            👥 Customer List
+            📋 Customer List
         </h2>
+
+
+        <!-- SORT TOGGLE -->
+
+        <div style="margin-bottom:12px; display:flex; gap:8px; flex-wrap:wrap;">
+
+            <a
+                href="{{ url_for('customers') }}"
+                class="sort-btn {% if sort_by != 'balance' %}active-name{% endif %}"
+            >
+                🔤 Naam se (A-Z)
+            </a>
+
+            <a
+                href="{{ url_for('customers', sort='balance') }}"
+                class="sort-btn {% if sort_by == 'balance' %}active-balance{% endif %}"
+            >
+                📒 Sabse Zyada Udhaar Pehle
+            </a>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <input
+            type="text"
+            id="customerSearch"
+            class="search-box"
+            placeholder="🔍 Search customer name, mobile or address..."
+            oninput="searchCustomers()"
+        >
 
 
         {% if customers %}
 
-        <table>
 
-            <thead>
-
-                <tr>
-
-                    <th>
-                        ID
-                    </th>
-
-                    <th>
-                        Name
-                    </th>
-
-                    <th>
-                        Mobile
-                    </th>
-
-                    <th>
-                        Address
-                    </th>
-
-                    <th>
-                        Udhaar Balance
-                    </th>
-
-                    <th>
-                        Details
-                    </th>
-
-                </tr>
-
-            </thead>
+            <div class="table-wrapper">
 
 
-            <tbody>
-
-                {% for customer in customers %}
-
-                <tr>
+                <table id="customerTable">
 
 
-                    <td>
-                        {{ customer.id }}
-                    </td>
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                #
+                            </th>
+
+                            <th>
+                                Customer
+                            </th>
+
+                            <th>
+                                Mobile
+                            </th>
+
+                            <th>
+                                Address
+                            </th>
+
+                            <th>
+                                Udhaar Balance
+                            </th>
+
+                            <th>
+                                Action
+                            </th>
+
+                        </tr>
+
+                    </thead>
 
 
-                    <td>
-                        {{ customer.name }}
-                    </td>
+                    <tbody>
 
 
-                    <td>
-                        {{ customer.mobile or '-' }}
-                    </td>
+                        {% for customer in customers %}
 
 
-                    <td>
-                        {{ customer.address or '-' }}
-                    </td>
+                        <tr>
 
 
-                    <td>
-
-                        {% if customer.balance and customer.balance > 0 %}
-
-                        <span class="balance">
-
-                            ₹{{ "%.2f"|format(customer.balance) }}
-
-                        </span>
-
-                        {% else %}
-
-                        <span class="zero">
-
-                            ₹0.00
-
-                        </span>
-
-                        {% endif %}
-
-                    </td>
+                            <td>
+                                {{ loop.index }}
+                            </td>
 
 
-                    <td>
+                            <td>
 
-                        <a
-                            href="/customer/{{ customer.id }}"
-                            class="details"
-                        >
-                            👁️ Details
-                        </a>
+                                <span
+                                    class="customer-name"
+                                >
 
-                    </td>
+                                    {{ customer['name'] }}
+
+                                </span>
+
+                            </td>
 
 
-                </tr>
+                            <td>
 
-                {% endfor %}
+                                <span
+                                    class="mobile"
+                                >
 
-            </tbody>
+                                    {{ customer['mobile']
+                                       or '-'
+                                    }}
 
-        </table>
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                {{ customer['address']
+                                   or '-'
+                                }}
+
+                            </td>
+
+
+                            <td>
+
+
+                                {% set balance =
+                                    customer['balance']
+                                    or 0
+                                %}
+
+
+                                {% if balance > 0 %}
+
+                                    <span
+                                        class="balance balance-positive"
+                                    >
+
+                                        ₹{{
+                                            "%.2f"|format(
+                                                balance
+                                            )
+                                        }}
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span
+                                        class="balance balance-zero"
+                                    >
+
+                                        ₹0.00
+
+                                    </span>
+
+                                {% endif %}
+
+
+                            </td>
+
+
+                            <td>
+
+                                <a
+                                    href="{{ url_for(
+                                        'customer_detail',
+                                        customer_id=customer['id']
+                                    ) }}"
+                                    class="view-btn"
+                                >
+                                    👁 View
+                                </a>
+
+                                <a
+                                    href="{{ url_for(
+                                        'edit_customer',
+                                        customer_id=customer['id']
+                                    ) }}"
+                                    class="edit-btn"
+                                >
+                                    ✏️ Edit
+                                </a>
+
+                                <form
+                                    method="POST"
+                                    action="{{ url_for(
+                                        'delete_customer',
+                                        customer_id=customer['id']
+                                    ) }}"
+                                    style="display:inline;"
+                                    onsubmit="return confirm('Are you sure you want to delete this customer?\n\nIf this customer already has bills or payments, it will not be deleted.');"
+                                >
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="delete-btn">
+                                        🗑 Delete
+                                    </button>
+                                </form>
+
+                            </td>
+
+
+                        </tr>
+
+
+                        {% endfor %}
+
+
+                    </tbody>
+
+
+                </table>
+
+
+            </div>
 
 
         {% else %}
 
-        <div class="empty">
 
-            📭 अभी कोई customer नहीं है।
+            <div class="empty">
 
-        </div>
+                👥 अभी कोई customer नहीं है।
+
+                <br><br>
+
+                ऊपर से अपना पहला customer add करें।
+
+            </div>
+
 
         {% endif %}
 
@@ -346,6 +968,74 @@
 
 
 </div>
+
+
+
+<script>
+
+
+function searchCustomers() {
+
+
+    const input =
+        document.getElementById(
+            "customerSearch"
+        );
+
+
+    const search =
+        input.value
+        .toLowerCase()
+        .trim();
+
+
+    const table =
+        document.getElementById(
+            "customerTable"
+        );
+
+
+    if (!table) {
+
+        return;
+
+    }
+
+
+    const rows =
+        table.querySelectorAll(
+            "tbody tr"
+        );
+
+
+    rows.forEach(function(row) {
+
+
+        const text =
+            row.innerText.toLowerCase();
+
+
+        if (
+            text.includes(search)
+        ) {
+
+            row.style.display = "";
+
+        } else {
+
+            row.style.display = "none";
+
+        }
+
+
+    });
+
+
+}
+
+
+</script>
+
 
 </body>
 
